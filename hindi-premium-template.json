@@ -1,0 +1,755 @@
+[
+  {
+    "metadata": {
+      "id": "hindi.premium.setup",
+      "name": "Hindi (Premium) - Complete Streaming Setup",
+      "description": "Strictly curated Hindi + Dual Audio streaming setup with 4K DV/HDR prioritization, cached-first sorting, aesthetic stream badge formatter, smart deduplication, and integrated scrapers (MediaFusion, Torrentio, StremThru, Comet).",
+      "author": "Curated Hindi Setup",
+      "version": "1.0.0",
+      "category": "AIO",
+      "serviceRequired": true
+    },
+    "config": {
+      "variants": [
+        {
+          "id": "debrid-only",
+          "name": "Debrid Only",
+          "script": "# Debrid Only Variant. Disables all usenet/p2p/http related services and addons from your base config.\n\nset addonName = \"AIOStreams (Debrid Only)\"\nset excludedStreamTypes = [\"usenet\",\"stremio-usenet\",\"p2p\",\"http\",\"live\"]\nremove presets[*].options.services\ndisable services[id=aiostreams]\ndisable services[id=nzbdav]\ndisable services[id=altmount]\ndisable services[id=easynews]\ndisable services[id=stremio_nntp]\ndisable services[id=stremthru_newz]\ndisable presets[type=newznab]\ndisable presets[type=easynews-search]\ndisable presets[type=easynews]\ndisable presets[type=easynewsPlus]\ndisable presets[type=easynewsPlusPlus]\ndisable presets[type=nzbhydra]\ndisable presets[type=usenet-streamer]\ndisable presets[type=streamnzb]\ndisable presets[type=davex]\nremove presets[*].options.httpProviders\ndisable presets[type=yastream]\ndisable presets[type=hdhub]\ndisable presets[type=webstreamr]\ndisable presets[type=penguplay]"
+        },
+        {
+          "id": "usenet-only",
+          "name": "Usenet Only",
+          "script": "# Usenet Only Variant. Disables all debrid/p2p/http related services and addons from your base config.\n\nset addonName = \"AIOStreams (Usenet Only)\"\nset excludedStreamTypes = [\"debrid\", \"p2p\", \"live\", \"http\"]\ndisable services[id=realdebrid]\ndisable services[id=alldebrid]\ndisable services[id=premiumize]\ndisable services[id=debridlink]\ndisable services[id=offcloud]\ndisable services[id=putio]\ndisable services[id=easydebrid]\ndisable services[id=debrider]\ndisable services[id=pikpak]\ndisable services[id=seedr]\ndisable services[id=torrin]\ndisable presets[type=neko-bt]\ndisable presets[type=anime-tosho-new]\ndisable presets[type=animetosho]\ndisable presets[type=torznab]\ndisable presets[type=knaben]\ndisable presets[type=zilean]\ndisable presets[type=seadex]\ndisable presets[type=knaben]\ndisable presets[type=debridio]\ndisable presets[type=sootio]\ndisable presets[type=stremthruStore]\ndisable presets[type=torrentio]\ndisable presets[type=meteor]\ndisable presets[type=comet]\ndisable presets[type=stremthruTorz]\ndisable presets[type=mediafusion]\ndisable presets[type=torrents-db]\ndisable presets[type=peerflix]\ndisable presets[type=sootio]\nremove presets[*].options.httpProviders\ndisable presets[type=yastream]\ndisable presets[type=hdhub]\ndisable presets[type=penguplay]"
+        },
+        {
+          "id": "http-only",
+          "name": "HTTP Only",
+          "script": "# HTTP Only Variant. Disables all debrid/usenet/p2p related services and addons from your base config. Ensure you have HTTP addons in your base config, either by adding them from the Marketplace yourself, or by toggling \"Includes HTTP Addons\" inside SEL template's Preset Modification window.\n\nset addonName = \"AIOStreams (HTTP Only)\"\nset excludedStreamTypes = [\"usenet\",\"stremio-usenet\",\"debrid\",\"p2p\"]\ndisable excludedStreamExpressions[expression*=\"HTTP Backup\"]\ndisable excludedStreamExpressions[expression*=\"Cached Non-Usenet\"]\nremove presets[*].options.services\ndisable services[id=aiostreams]\ndisable services[id=nzbdav]\ndisable services[id=altmount]\ndisable services[id=easynews]\ndisable services[id=stremio_nntp]\ndisable services[id=stremthru_newz]\ndisable presets[type=library]\ndisable presets[type=stremthruStore]\ndisable presets[type=newznab]\ndisable presets[type=easynews-search]\ndisable presets[type=easynews]\ndisable presets[type=easynewsPlus]\ndisable presets[type=easynewsPlusPlus]\ndisable presets[type=nzbhydra]\ndisable presets[type=usenet-streamer]\ndisable presets[type=streamnzb]\ndisable presets[type=davex]\ndisable presets[type=neko-bt]\ndisable presets[type=anime-tosho-new]\ndisable presets[type=animetosho]\ndisable presets[type=torznab]\ndisable presets[type=knaben]\ndisable presets[type=zilean]\ndisable presets[type=seadex]\ndisable presets[type=knaben]\ndisable presets[type=debridio]\ndisable presets[type=stremthruStore]\ndisable presets[type=torrentio]\ndisable presets[type=meteor]\ndisable presets[type=comet]\ndisable presets[type=stremthruTorz]\ndisable presets[type=mediafusion]\ndisable presets[type=torrents-db]\ndisable presets[type=peerflix]\ndisable presets[type=newznab]\ndisable presets[type=easynews-search]\ndisable presets[type=easynews]\ndisable presets[type=easynewsPlus]\ndisable presets[type=easynewsPlusPlus]\ndisable presets[type=nzbhydra]\ndisable presets[type=usenet-streamer]\ndisable presets[type=streamnzb]\ndisable presets[type=davex]"
+        },
+        {
+          "id": "nuvio-instant",
+          "name": "Nuvio P2P Instant",
+          "script": "# Nuvio P2P Instant Variant. Inserts p2p-only scrapers, switches to \"Tamtaro (Nuvio P2P Instant)\" formatter, strips debrid/usenet/http services and addons, and disables seeder-specific filter & sorting.\n\nset addonName = \"AIOStreams (Instant)\"\nuse formatter \"Tamtaro (Nuvio P2P Instant)\"\nset excludedStreamTypes = [\"usenet\",\"stremio-usenet\",\"http\",\"live\"]\ndisable excludedStreamExpressions[expression*=\"P2P Backup\"]\ndisable services[*]\nremove sortCriteria.global[key=seeders]\nremove sortCriteria.cached[key=seeders]\nremove sortCriteria.uncached[key=seeders]\nadd selOverrides {\"expression\": \"[]\", \"exprNames\": [\"Low Seeders\"], \"disabled\": true}\ndisable presets[type=library]\ndisable presets[type=stremthruStore]\ndisable presets[type=neko-bt]\ndisable presets[type=anime-tosho-new]\ndisable presets[type=animetosho]\ndisable presets[type=torznab]\ndisable presets[type=newznab]\ndisable presets[type=knaben]\ndisable presets[type=zilean]\ndisable presets[type=seadex]\ndisable presets[type=knaben]\ndisable presets[type=debridio]\ndisable presets[type=easynews-search]\ndisable presets[type=easynews]\ndisable presets[type=easynewsPlus]\ndisable presets[type=easynewsPlusPlus]\ndisable presets[type=nzbhydra]\ndisable presets[type=usenet-streamer]\ndisable presets[type=streamnzb]\ndisable presets[type=davex]\ndisable presets[type=stremthruStore]\ndisable presets[type=torrentio]\ndisable presets[type=meteor]\ndisable presets[type=comet]\ndisable presets[type=stremthruTorz]\ndisable presets[type=mediafusion]\ndisable presets[type=torrents-db]\ndisable presets[type=peerflix]\ndisable presets[type=sootio]\nremove presets[*].options.httpProviders\ndisable presets[type=yastream]\ndisable presets[type=hdhub]\ndisable presets[type=penguplay]\nprepend presets\n  { \"type\": \"meteor\", \"instanceId\": \"064p2p\", \"enabled\": true, \"options\": { \"name\": \"Meteor\", \"timeout\": 5000, \"resources\": [\"stream\"], \"removeTrash\": false, \"useMultipleInstances\": false, \"mediaTypes\": [] }, \"category\": \"P2P\" },\n  { \"type\": \"comet\", \"instanceId\": \"b0fp2p\", \"enabled\": true, \"options\": { \"name\": \"Comet\", \"timeout\": 5000, \"resources\": [\"stream\"], \"removeTrash\": false, \"mediaTypes\": [], \"url\": \"\" }, \"category\": \"P2P\" },\n  { \"type\": \"stremthruTorz\", \"instanceId\": \"bb9p2p\", \"enabled\": true, \"options\": { \"name\": \"STorz\", \"timeout\": 5000, \"resources\": [\"stream\"], \"mediaTypes\": [], \"includeP2P\": true, \"useMultipleInstances\": false, \"url\": \"\" }, \"category\": \"P2P\" },\n  { \"type\": \"torrentio\", \"instanceId\": \"4efp2p\", \"enabled\": true, \"options\": { \"name\": \"Torrentio\", \"timeout\": 5000, \"resources\": [\"stream\"], \"providers\": [], \"useMultipleInstances\": false }, \"category\": \"P2P\" },\n  { \"type\": \"mediafusion\", \"instanceId\": \"276p2p\", \"enabled\": true, \"options\": { \"name\": \"MediaFusion\", \"timeout\": 5000, \"resources\": [\"stream\"], \"useCachedResultsOnly\": true, \"enableWatchlistCatalogs\": false, \"downloadViaBrowser\": false, \"contributorStreams\": false, \"certificationLevelsFilter\": [], \"nudityFilter\": [], \"mediaTypes\": [], \"url\": \"\" }, \"category\": \"P2P\" },\n  { \"type\": \"torrents-db\", \"instanceId\": \"a15p2p\", \"enabled\": true, \"options\": { \"name\": \"TorrentsDB\", \"timeout\": 5000, \"resources\": [\"stream\"], \"mediaTypes\": [], \"providers\": [], \"includeP2P\": true, \"useMultipleInstances\": false }, \"category\": \"P2P\" },\n  { \"type\": \"peerflix\", \"instanceId\": \"8b6p2p\", \"enabled\": true, \"options\": { \"name\": \"Peerflix\", \"timeout\": 5000, \"resources\": [\"stream\"], \"mediaTypes\": [], \"useMultipleInstances\": false, \"showTorrentLinks\": true }, \"category\": \"P2P\" }"
+        },
+        {
+          "id": "torbox-down",
+          "name": "Torbox Down",
+          "script": "# Auto-activates whenever Torbox is down. This variant disables Torbox service in your base config and auto-switches to fallback services. Ignore if you do not have Torbox service.\n\ndisable services[id=torbox]\nremove presets[*].options.services[=\"torbox\"]\nset excludedStreamTypes = [\"p2p\"]",
+          "when": "health('torbox-down')"
+        }
+      ],
+      "showChanges": false,
+      "addonName": "Hindi (Premium)",
+      "addonLogo": "https://raw.githubusercontent.com/Tam-Taro/SEL-Filtering-and-Sorting/refs/heads/main/logo/aios.png",
+      "addonDescription": "Custom AIOStreams powered by Tamtaro SEL Setup v3.2.8. Features advanced filtering with Stream Expression Language and smart sorting with Vidhin's Regex Patterns. Your personal all-in-one setup for the perfect streaming experience.",
+      "appliedTemplates": [
+        {
+          "id": "tamtaro.complete",
+          "version": "3.2.8",
+          "url": "https://raw.githubusercontent.com/Tam-Taro/SEL-Filtering-and-Sorting/refs/heads/main/Tamtaro-All-Templates-for-AIOStreams.json"
+        },
+        {
+          "id": "builtin.debrid-starter",
+          "version": "1.0.1"
+        }
+      ],
+      "excludedResolutions": [],
+      "includedResolutions": [],
+      "requiredResolutions": [
+        "2160p",
+        "1440p",
+        "1080p",
+        "Unknown"
+      ],
+      "preferredResolutions": [
+        "2160p",
+        "1440p",
+        "1080p"
+      ],
+      "excludedQualities": [
+        "CAM",
+        "SCR",
+        "TS",
+        "TC",
+        "HC HD-Rip"
+      ],
+      "includedQualities": [],
+      "requiredQualities": [],
+      "preferredQualities": [
+        "BluRay REMUX",
+        "BluRay",
+        "WEB-DL",
+        "WEBRip",
+        "HDRip",
+        "HC HD-Rip",
+        "DVD REMUX",
+        "DVDRip",
+        "HDTV",
+        "Unknown"
+      ],
+      "excludedLanguages": [],
+      "includedLanguages": [],
+      "requiredLanguages": [
+        "Hindi",
+        "Punjabi",
+        "English"
+      ],
+      "preferredLanguages": [
+        "Hindi",
+        "Punjabi"
+      ],
+      "excludedSubtitles": [],
+      "includedSubtitles": [],
+      "requiredSubtitles": [],
+      "preferredSubtitles": [
+        "English"
+      ],
+      "excludedVisualTags": [
+        "3D"
+      ],
+      "includedVisualTags": [],
+      "requiredVisualTags": [],
+      "preferredVisualTags": [
+        "HDR+DV",
+        "DV Only",
+        "DV",
+        "HDR10+",
+        "HDR10",
+        "HDR Only",
+        "HDR",
+        "HLG"
+      ],
+      "excludedAudioTags": [],
+      "includedAudioTags": [],
+      "requiredAudioTags": [],
+      "preferredAudioTags": [],
+      "excludedAudioChannels": [],
+      "includedAudioChannels": [],
+      "requiredAudioChannels": [],
+      "preferredAudioChannels": [],
+      "excludedStreamTypes": [],
+      "includedStreamTypes": [],
+      "requiredStreamTypes": [
+        "debrid"
+      ],
+      "preferredStreamTypes": [],
+      "excludedEncodes": [],
+      "includedEncodes": [],
+      "requiredEncodes": [],
+      "preferredEncodes": [],
+      "excludedRegexPatterns": [
+        "<SYNCED: https://git.tamtaro.de/Excluded-Regex.json>"
+      ],
+      "includedRegexPatterns": [],
+      "requiredRegexPatterns": [],
+      "preferredRegexPatterns": [],
+      "syncedPreferredRegexUrls": [],
+      "syncedExcludedRegexUrls": [
+        "https://git.tamtaro.de/Excluded-Regex.json"
+      ],
+      "syncedRankedRegexUrls": [
+        "https://raw.githubusercontent.com/Vidhin05/Releases-Regex/main/English/regexes.json",
+        "https://git.tamtaro.de/for-nour-Regex.json"
+      ],
+      "syncedPreferredStreamExpressionUrls": [
+        "https://git.tamtaro.de/PSE.json"
+      ],
+      "syncedExcludedStreamExpressionUrls": [
+        "https://git.tamtaro.de/ESE.json"
+      ],
+      "syncedIncludedStreamExpressionUrls": [
+        "https://git.tamtaro.de/ISE.json"
+      ],
+      "syncedRankedStreamExpressionUrls": [
+        "https://raw.githubusercontent.com/Vidhin05/Releases-Regex/main/English/expressions.json",
+        "https://git.tamtaro.de/for-nour-RSE.json"
+      ],
+      "requiredKeywords": [],
+      "includedKeywords": [],
+      "excludedKeywords": [],
+      "preferredKeywords": [],
+      "excludeSeederRange": [
+        0,
+        1000
+      ],
+      "includeSeederRange": [
+        0,
+        1000
+      ],
+      "requiredSeederRange": [
+        0,
+        1000
+      ],
+      "seederRangeTypes": [],
+      "ageRangeTypes": [],
+      "digitalReleaseFilter": {
+        "enabled": false,
+        "tolerance": 0,
+        "requestTypes": [],
+        "addons": []
+      },
+      "enableSeadex": true,
+      "excludeCachedFromAddons": [],
+      "excludeCachedFromServices": [],
+      "excludeCachedFromStreamTypes": [],
+      "excludeUncached": true,
+      "excludeUncachedFromAddons": [],
+      "excludeUncachedFromServices": [],
+      "excludeUncachedFromStreamTypes": [],
+      "excludeUncachedMode": "or",
+      "excludedStreamExpressions": [
+        {
+          "expression": "negate(keyword(language(streams, 'Telugu', 'Tamil', 'Kannada', 'Malayalam', 'Marathi', 'Gujarati', 'Bengali'), 'filename,folderName', 'Hindi', 'Hin', 'Multi', 'Dual', 'Dubbed', 'Dub', 'Punjabi', 'Pan'), language(streams, 'Telugu', 'Tamil', 'Kannada', 'Malayalam', 'Marathi', 'Gujarati', 'Bengali'))",
+          "enabled": true
+        },
+        {
+          "expression": "count(language(streams, 'Hindi', 'Punjabi')) > 0 ? negate(language(streams, 'Hindi', 'Punjabi'), streams) : []",
+          "enabled": true
+        },
+        {
+          "expression": "count(resolution(streams, '2160p')) > 0 ? resolution(streams, '1440p', '1080p', '720p', '576p', '480p', '360p', '240p', '144p', 'Unknown') : (count(resolution(streams, '1080p')) > 0 ? resolution(streams, '720p', '576p', '480p', '360p', '240p', '144p', 'Unknown') : [])",
+          "enabled": true
+        },
+        {
+          "expression": "count(negate(visualTag(resolution(streams, '1080p'), 'DV', 'HDR', 'HDR10+', 'HDR10', 'HLG'), resolution(streams, '1080p'))) > 0 ? visualTag(resolution(streams, '1080p'), 'DV', 'HDR', 'HDR10+', 'HDR10', 'HLG') : []",
+          "enabled": true
+        }
+      ],
+      "requiredStreamExpressions": [],
+      "preferredStreamExpressions": [
+        {
+          "expression": "visualTag(streams, 'DV', 'HDR', 'HDR10+', 'HDR10', 'HLG')",
+          "enabled": true
+        },
+        {
+          "expression": "streams",
+          "enabled": true
+        }
+      ],
+      "includedStreamExpressions": [
+        {
+          "expression": "<SYNCED: https://git.tamtaro.de/ISE.json>",
+          "enabled": true
+        }
+      ],
+      "rankedStreamExpressions": [
+        {
+          "expression": "/*#\ud835\ude85\ud835\ude92\ud835\ude8d\ud835\ude91\ud835\ude92\ud835\ude97'\ud835\ude9c \ud835\ude81\ud835\ude8e\ud835\ude90\ud835\ude8e\ud835\udea1\ud835\ude8e\ud835\ude9c \u2014 \ud835\ude74\ud835\ude97\ud835\ude90\ud835\ude95\ud835\ude92\ud835\ude9c\ud835\ude91 \ud835\ude81\ud835\ude8a\ud835\ude97\ud835\ude94\ud835\ude8e\ud835\ude8d \ud835\ude82\ud835\ude9d\ud835\ude9b\ud835\ude8e\ud835\ude8a\ud835\ude96 \ud835\ude74\ud835\udea1\ud835\ude99\ud835\ude9b\ud835\ude8e\ud835\ude9c\ud835\ude9c\ud835\ude92\ud835\ude98\ud835\ude97\ud835\ude9c (\ud835\ude9c\ud835\udea2\ud835\ude97\ud835\ude8c\ud835\ude8e\ud835\ude8d). \ud835\ude84\ud835\ude9c\ud835\ude8e\ud835\ude8d \ud835\ude9d\ud835\ude98 \ud835\ude9c\ud835\ude8c\ud835\ude98\ud835\ude9b\ud835\ude8e \ud835\ude8a\ud835\ude97\ud835\ude8d \ud835\ude9d\ud835\ude8a\ud835\ude90 \ud835\ude9c\ud835\ude9d\ud835\ude9b\ud835\ude8e\ud835\ude8a\ud835\ude96\ud835\ude9c, \ud835\ude9f\ud835\ude92\ud835\ude9c\ud835\ude92\ud835\ude8b\ud835\ude95\ud835\ude8e \ud835\ude92\ud835\ude97 \ud835\ude8f\ud835\ude98\ud835\ude9b\ud835\ude96\ud835\ude8a\ud835\ude9d\ud835\ude9d\ud835\ude8e\ud835\ude9b.*/ []",
+          "score": 0,
+          "enabled": true
+        },
+        {
+          "expression": "/*\ud835\ude90\ud835\ude92\ud835\ude9d\ud835\ude91\ud835\ude9e\ud835\ude8b.\ud835\ude8c\ud835\ude98\ud835\ude96/Vidhin05/Releases-Regex \ud835\ude8f\ud835\ude98\ud835\ude9b \ud835\ude8f\ud835\ude9e\ud835\ude95\ud835\ude95 \ud835\ude90\ud835\ude9e\ud835\ude92\ud835\ude8d\ud835\ude8e*/ []",
+          "score": 0,
+          "enabled": true
+        },
+        {
+          "expression": "<SYNCED: https://raw.githubusercontent.com/Vidhin05/Releases-Regex/main/English/expressions.json>",
+          "score": 0,
+          "enabled": true
+        },
+        {
+          "expression": "/*#\ud835\ude75\ud835\ude98\ud835\ude9b \ud835\ude7d\ud835\ude98\ud835\ude9e\ud835\ude9b: \ud835\ude70\ud835\ude97\ud835\ude92\ud835\ude96\ud835\ude8e \ud835\ude82\ud835\ude9e\ud835\ude8b \ud835\ude7b\ud835\ude8e\ud835\ude9f\ud835\ude8e\ud835\ude95\ud835\ude9c \ud835\ude9f1.0.0 [\ud835\ude90\ud835\ude92\ud835\ude9d.\ud835\ude9d\ud835\ude8a\ud835\ude96\ud835\ude9d\ud835\ude8a\ud835\ude9b\ud835\ude98.\ud835\ude8d\ud835\ude8e]*/ []",
+          "score": 0,
+          "enabled": true
+        },
+        {
+          "expression": "<SYNCED: https://git.tamtaro.de/for-nour-RSE.json>",
+          "score": 0,
+          "enabled": true
+        }
+      ],
+      "rankedRegexPatterns": [
+        {
+          "pattern": "<SYNCED: https://raw.githubusercontent.com/Vidhin05/Releases-Regex/main/English/regexes.json>",
+          "name": "",
+          "score": 0
+        },
+        {
+          "pattern": "<SYNCED: https://git.tamtaro.de/for-nour-Regex.json>",
+          "name": "",
+          "score": 0
+        }
+      ],
+      "regexOverrides": [],
+      "selOverrides": [
+        {
+          "expression": "[]",
+          "exprNames": [
+            "Final R SELection"
+          ],
+          "disabled": true
+        },
+        {
+          "expression": "[]",
+          "exprNames": [
+            "Final Q SELection"
+          ],
+          "disabled": true
+        },
+        {
+          "expression": "[]",
+          "exprNames": [
+            "Final SELect: Resolution"
+          ],
+          "disabled": true
+        },
+        {
+          "expression": "[]",
+          "exprNames": [
+            "Final SELect: Quality"
+          ],
+          "disabled": true
+        },
+        {
+          "expression": "[]",
+          "exprNames": [
+            "SELect *3 Q/R Uncached"
+          ],
+          "disabled": true
+        },
+        {
+          "expression": "[]",
+          "exprNames": [
+            "SELect *3 Q/R Cached Usenet"
+          ],
+          "disabled": true
+        },
+        {
+          "expression": "[]",
+          "exprNames": [
+            "SELect *3 Q/R Cached Non-Usenet"
+          ],
+          "disabled": true
+        },
+        {
+          "expression": "/*Protect Library & Others*/ merge(passthrough(merge(negate(merge(type(uncached(streams),'debrid'), quality(streams, 'CAM','TS','TC','SCR')), library(streams)), seadex(streams)), 'excluded', 'required', 'limit'), pin(passthrough(message(streams,'includes','\ud83c\udfaf Smart Play'))))",
+          "exprNames": [
+            "Protect Library & Others"
+          ],
+          "disabled": true
+        },
+        {
+          "expression": "/*#Sonarr*/ /*Bad Dual*/ queryType=='series' ? regexMatched(streams, 'Sonarr Bad Dual Groups') : []",
+          "exprNames": [
+            "Sonarr",
+            "Bad Dual"
+          ],
+          "disabled": true
+        },
+        {
+          "expression": "/*#Radarr*/ /*Bad Dual*/ queryType=='movie' ? regexMatched(streams, 'Radarr Bad Dual Groups') : []",
+          "exprNames": [
+            "Radarr",
+            "Bad Dual"
+          ],
+          "disabled": true
+        }
+      ],
+      "dynamicAddonFetching": {
+        "enabled": false,
+        "condition": ""
+      },
+      "groups": {
+        "enabled": false
+      },
+      "sortCriteria": {
+        "global": [
+          {
+            "key": "cached",
+            "direction": "desc"
+          },
+          {
+            "key": "resolution",
+            "direction": "desc"
+          },
+          {
+            "key": "streamExpressionMatched",
+            "direction": "desc"
+          },
+          {
+            "key": "quality",
+            "direction": "desc"
+          },
+          {
+            "key": "size",
+            "direction": "desc"
+          },
+          {
+            "key": "visualTag",
+            "direction": "desc"
+          },
+          {
+            "key": "language",
+            "direction": "desc"
+          },
+          {
+            "key": "regexPatterns",
+            "direction": "desc"
+          },
+          {
+            "key": "library",
+            "direction": "desc"
+          },
+          {
+            "key": "streamType",
+            "direction": "desc"
+          },
+          {
+            "key": "audioTag",
+            "direction": "desc"
+          },
+          {
+            "key": "audioChannel",
+            "direction": "desc"
+          },
+          {
+            "key": "encode",
+            "direction": "desc"
+          }
+        ]
+      },
+      "posterService": "rpdb",
+      "usePosterRedirectApi": true,
+      "formatter": {
+        "id": "custom",
+        "definitions": {
+          "custom": {
+            "name": "{addon.name::~Library[\"\u26a1 \"||\"{service.cached::istrue[\"\u26a1 \"||\"\"]}{service.cached::isfalse[\"\u23f3 \"||\"\"]}\"]}{stream.resolution::exists[\"{stream.resolution::replace('2160p','4K')::replace('1440p','2K')::replace('1080p','1080p')::replace('720p','720p')}\"||\"Unknown\"]}{stream.visualTags::exists[\" {stream.visualTags::join(' ')}\"||\"\"]}",
+            "description": "\ud83d\udcbf {?{stream.quality}?}{stream.encode::exists[\" \u2022 {stream.encode}\"||\"\"]}{stream.audioChannels::exists[\" ({stream.audioChannels::first})\"||\"\"]}\n\ud83c\udfac {stream.title::title}{stream.seasonEpisode::exists[\" \u2022 {stream.seasonEpisode::join(' ')}\"||\"\"]}{metadata.queryType::~movie::and::stream.seasonEpisode::exists::isfalse[\"{stream.year::exists[\" ({stream.year})\"||\"\"]}\"||\"\"]}\n{stream.seasonPack::istrue::or::stream.folderSize::>0[\"\ud83d\udce6 Series Pack: {stream.formattedFolderSeasons::exists[\"{stream.formattedFolderSeasons}\"||\"{stream.folderName::exists::and::metadata.latestSeason::>1[\"S01-{metadata.latestSeason::>9[\"{metadata.latestSeason}\"||\"0{metadata.latestSeason}\"]}\"||\"{stream.formattedSeasons::exists[\"{stream.formattedSeasons}\"||\"Yes\"]}\"]}\"]} \u2022 Pack Size: {stream.folderSize::sbytes}\"||\"{tools.removeLine}\"]}\n{stream.seasonPack::istrue::or::stream.folderSize::>0[\"\ud83d\udcbe Episode Size: {stream.size::sbytes}\"||\"\ud83d\udcbe Size: {stream.size::sbytes}\"]}\n{stream.languages::exists[\"\ud83c\udf10 {stream.languages::join(', ')}\"||\"\"]}\n\u2699\ufe0f {addon.name}{stream.indexer::exists[\" \u2022 {stream.indexer}\"||\"\"]}"
+          }
+        }
+      },
+      "proxy": {
+        "id": "builtin",
+        "proxiedAddons": [],
+        "proxiedServices": []
+      },
+      "resultLimits": {
+        "mode": "conjunctive"
+      },
+      "size": {
+        "global": {
+          "movies": [
+            0,
+            100000000000
+          ],
+          "series": [
+            0,
+            100000000000
+          ]
+        },
+        "resolution": {
+          "2160p": {
+            "movies": [
+              0,
+              100000000000
+            ]
+          }
+        }
+      },
+      "bitrate": {
+        "useMetadataRuntime": true,
+        "global": {
+          "movies": [
+            0,
+            250000000
+          ],
+          "series": [
+            0,
+            250000000
+          ]
+        }
+      },
+      "hideErrors": true,
+      "hideErrorsForResources": [],
+      "statistics": {
+        "enabled": false,
+        "statsToShow": [],
+        "showFilterStatsOnNoStreams": false
+      },
+      "yearMatching": {
+        "enabled": true,
+        "requestTypes": [],
+        "addons": []
+      },
+      "titleMatching": {
+        "similarityThreshold": 0.6,
+        "enabled": true,
+        "requestTypes": [
+          "movie",
+          "series"
+        ],
+        "addons": []
+      },
+      "seasonEpisodeMatching": {
+        "enabled": true,
+        "requestTypes": [
+          "movie",
+          "series"
+        ],
+        "addons": []
+      },
+      "episodeTitleMatching": {
+        "enabled": false,
+        "similarityThreshold": 0.85,
+        "requestTypes": [
+          "movie",
+          "series",
+          "anime"
+        ],
+        "addons": []
+      },
+      "languageInference": {
+        "enabled": false,
+        "sources": []
+      },
+      "deduplicator": {
+        "enabled": true,
+        "multiGroupBehaviour": "aggressive",
+        "keys": [
+          "filename",
+          "infoHash"
+        ],
+        "cached": "single_result",
+        "uncached": "per_service",
+        "p2p": "single_result"
+      },
+      "autoPlay": {
+        "attributes": [
+          "service",
+          "proxied",
+          "resolution",
+          "quality",
+          "encode",
+          "audioTags",
+          "visualTags",
+          "languages",
+          "releaseGroup"
+        ]
+      },
+      "areYouStillThere": {
+        "enabled": false
+      },
+      "precacheNextEpisode": false,
+      "precacheSelector": "count(cached(streams)) == 0 ? uncached(streams) : []",
+      "precacheSingleStream": true,
+      "services": [
+        {
+          "id": "torbox",
+          "enabled": false
+        },
+        {
+          "id": "realdebrid",
+          "enabled": false
+        },
+        {
+          "id": "alldebrid",
+          "enabled": false
+        },
+        {
+          "id": "premiumize",
+          "enabled": false
+        },
+        {
+          "id": "debridlink",
+          "enabled": false
+        },
+        {
+          "id": "stremio_nntp",
+          "enabled": false
+        },
+        {
+          "id": "nzbdav",
+          "enabled": false
+        },
+        {
+          "id": "aiostreams",
+          "enabled": false
+        },
+        {
+          "id": "altmount",
+          "enabled": false
+        },
+        {
+          "id": "offcloud",
+          "enabled": false
+        },
+        {
+          "id": "putio",
+          "enabled": false
+        },
+        {
+          "id": "easynews",
+          "enabled": false
+        },
+        {
+          "id": "easydebrid",
+          "enabled": false
+        },
+        {
+          "id": "debrider",
+          "enabled": false
+        },
+        {
+          "id": "pikpak",
+          "enabled": false
+        },
+        {
+          "id": "seedr",
+          "enabled": false
+        },
+        {
+          "id": "stremthru_newz",
+          "enabled": false
+        },
+        {
+          "id": "torrin",
+          "enabled": false
+        }
+      ],
+      "presets": [
+        {
+          "type": "mediafusion",
+          "instanceId": "224",
+          "enabled": true,
+          "options": {
+            "name": "MediaFusion",
+            "timeout": 8000,
+            "resources": [
+              "stream"
+            ],
+            "mediaTypes": []
+          }
+        },
+        {
+          "type": "stremthruTorz",
+          "instanceId": "29d",
+          "enabled": true,
+          "options": {
+            "name": "StremThru Torz",
+            "timeout": 7000,
+            "resources": [
+              "stream"
+            ],
+            "mediaTypes": [],
+            "includeP2P": false,
+            "useMultipleInstances": false
+          }
+        },
+        {
+          "type": "torrentio",
+          "instanceId": "80c",
+          "enabled": true,
+          "options": {
+            "name": "Torrentio",
+            "timeout": 5000,
+            "resources": [
+              "stream"
+            ],
+            "providers": [],
+            "useMultipleInstances": false
+          }
+        },
+        {
+          "type": "comet",
+          "instanceId": "c9f",
+          "enabled": true,
+          "options": {
+            "name": "Comet",
+            "timeout": 7000,
+            "resources": [
+              "stream"
+            ],
+            "includeP2P": false,
+            "removeTrash": true,
+            "mediaTypes": []
+          }
+        },
+        {
+          "type": "knaben",
+          "instanceId": "534",
+          "enabled": true,
+          "options": {
+            "name": "Knaben",
+            "timeout": 7000,
+            "mediaTypes": [],
+            "useMultipleInstances": false
+          }
+        },
+        {
+          "type": "library",
+          "instanceId": "48a",
+          "enabled": false,
+          "options": {
+            "name": "Library",
+            "timeout": 8000,
+            "resources": [
+              "stream"
+            ],
+            "mediaTypes": [],
+            "sources": [],
+            "showRefreshActions": [],
+            "skipProcessing": false,
+            "hideStreams": false,
+            "useMultipleInstances": false
+          }
+        }
+      ],
+      "addonCategoryColors": {
+        "Mix": "indigo",
+        "Debrid": "emerald",
+        "Usenet": "lime",
+        "HTTP": "cyan",
+        "P2P": "orange",
+        "Subs": "purple"
+      },
+      "catalogModifications": [],
+      "newCatalogsDisabled": [
+        "80c",
+        "c9f",
+        "29d",
+        "534",
+        "224",
+        "5f8",
+        "48a"
+      ],
+      "mergedCatalogs": [],
+      "externalDownloads": false,
+      "cacheAndPlay": {
+        "enabled": true,
+        "streamTypes": [
+          "usenet"
+        ]
+      },
+      "autoRemoveDownloads": false,
+      "checkOwned": true,
+      "failover": {
+        "enabled": false,
+        "contentTypes": [
+          "debrid"
+        ],
+        "allowCrossType": true,
+        "maxAttempts": 5,
+        "parallel": 2,
+        "position": "beforeLimiting",
+        "precacheFailover": false,
+        "includeExternalFailover": true,
+        "sameReleaseLimit": 2
+      },
+      "serviceWrap": {
+        "enabled": true,
+        "presets": [
+          "80c",
+          "c9f",
+          "29d",
+          "534"
+        ],
+        "services": [
+          "torbox"
+        ],
+        "reconfigureService": false
+      }
+    }
+  }
+]

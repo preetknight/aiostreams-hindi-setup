@@ -3,9 +3,9 @@
     "metadata": {
       "id": "hindi.premium.setup",
       "name": "Hindi (Premium) - Complete Streaming Setup",
-      "description": "Strictly curated Hindi + Dual Audio streaming setup with 4K DV/HDR prioritization, cached-first sorting, aesthetic stream badge formatter, smart deduplication, and integrated scrapers (MediaFusion, Torrentio, StremThru, Comet).",
-      "author": "Curated Hindi Setup",
-      "version": "1.0.0",
+      "description": "Strictly curated Hindi + Dual Audio streaming setup with 4K DV/HDR prioritization, cached-first sorting, AIOStreams Service Wrap for reliable instant TorBox/Debrid playback, aesthetic stream badge formatter, smart deduplication, and integrated scrapers (MediaFusion, Torrentio, StremThru Torz, Comet, Knaben).",
+      "author": "preetknight",
+      "version": "1.1.0",
       "category": "AIO",
       "serviceRequired": true
     },
@@ -676,24 +676,6 @@
             "mediaTypes": [],
             "useMultipleInstances": false
           }
-        },
-        {
-          "type": "library",
-          "instanceId": "48a",
-          "enabled": false,
-          "options": {
-            "name": "Library",
-            "timeout": 8000,
-            "resources": [
-              "stream"
-            ],
-            "mediaTypes": [],
-            "sources": [],
-            "showRefreshActions": [],
-            "skipProcessing": false,
-            "hideStreams": false,
-            "useMultipleInstances": false
-          }
         }
       ],
       "addonCategoryColors": {
@@ -739,16 +721,7 @@
       },
       "serviceWrap": {
         "enabled": true,
-        "presets": [
-          "80c",
-          "c9f",
-          "29d",
-          "534"
-        ],
-        "services": [
-          "torbox"
-        ],
-        "reconfigureService": false
+        "reconfigureService": true
       }
     }
   }

@@ -3,9 +3,9 @@
     "metadata": {
       "id": "hindi.premium.setup",
       "name": "Hindi (Premium) - Complete Streaming Setup",
-      "description": "Curated Hindi, Urdu & Punjabi + Dual Audio streaming setup with 4K DV/HDR prioritization, cached-first sorting, full AIOStreams Service Wrap for reliable instant Debrid playback, aesthetic stream badge formatter, smart deduplication, and integrated scrapers.",
+      "description": "Strictly curated Hindi + Dual Audio streaming setup with 4K DV/HDR prioritization, cached-first sorting, AIOStreams Service Wrap for reliable instant TorBox/Debrid playback, aesthetic stream badge formatter, smart deduplication, and integrated scrapers (MediaFusion, Torrentio, StremThru Torz, Comet, Knaben).",
       "author": "preetknight",
-      "version": "1.2.0",
+      "version": "1.1.0",
       "category": "AIO",
       "serviceRequired": true
     },
@@ -199,11 +199,11 @@
       "excludeUncachedMode": "or",
       "excludedStreamExpressions": [
         {
-          "expression": "negate(keyword(language(streams, 'Telugu', 'Tamil', 'Kannada', 'Malayalam', 'Marathi', 'Gujarati', 'Bengali'), 'filename,folderName', 'Hindi', 'Hin', 'Urdu', 'Urd', 'Multi', 'Dual', 'Dubbed', 'Dub', 'Punjabi', 'Pan'), language(streams, 'Telugu', 'Tamil', 'Kannada', 'Malayalam', 'Marathi', 'Gujarati', 'Bengali'))",
+          "expression": "negate(keyword(language(streams, 'Telugu', 'Tamil', 'Kannada', 'Malayalam', 'Marathi', 'Gujarati', 'Bengali'), 'filename,folderName', 'Hindi', 'Hin', 'Multi', 'Dual', 'Dubbed', 'Dub', 'Punjabi', 'Pan'), language(streams, 'Telugu', 'Tamil', 'Kannada', 'Malayalam', 'Marathi', 'Gujarati', 'Bengali'))",
           "enabled": true
         },
         {
-          "expression": "count(merge(language(streams, 'Hindi', 'Punjabi'), keyword(streams, 'filename,folderName', 'Urdu', 'Urd'))) > 0 ? negate(merge(language(streams, 'Hindi', 'Punjabi'), keyword(streams, 'filename,folderName', 'Urdu', 'Urd')), streams) : []",
+          "expression": "count(language(streams, 'Hindi', 'Punjabi')) > 0 ? negate(language(streams, 'Hindi', 'Punjabi'), streams) : []",
           "enabled": true
         },
         {
@@ -229,14 +229,6 @@
       "includedStreamExpressions": [
         {
           "expression": "<SYNCED: https://git.tamtaro.de/ISE.json>",
-          "enabled": true
-        },
-        {
-          "expression": "passthrough(keyword(streams, 'filename,folderName', 'Urdu', 'Urd'), 'language')",
-          "enabled": true
-        },
-        {
-          "expression": "originalLanguage == 'Urdu' or originalLanguage == 'ur' ? passthrough(streams, 'language') : []",
           "enabled": true
         }
       ],

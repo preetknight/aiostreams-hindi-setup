@@ -1,58 +1,29 @@
 [
   {
     "metadata": {
-      "id": "hindi.premium.setup",
-      "name": "Hindi (Premium) - Complete Streaming Setup",
-      "description": "Strictly curated Hindi + Dual Audio streaming setup with 4K DV/HDR prioritization, cached-first sorting, AIOStreams Service Wrap for reliable instant TorBox/Debrid playback, aesthetic stream badge formatter, smart deduplication, and integrated scrapers (MediaFusion, Torrentio, StremThru Torz, Comet, Knaben).",
+      "id": "preetknight.hindi-premium",
+      "name": "Hindi (Premium) Setup",
+      "description": "Hindi & Punjabi priority setup with automatic English fallback when Hindi is unavailable, 4K DV/HDR cascading, fake-Hindi regional filtering, full Service Wrap for reliable Debrid playback, and custom badge formatting.",
       "author": "preetknight",
-      "version": "1.1.0",
+      "source": "external",
+      "version": "1.2.0",
       "category": "AIO",
-      "serviceRequired": true
+      "tags": [
+        "Hindi",
+        "4K",
+        "Debrid",
+        "Punjabi",
+        "Dual Audio"
+      ],
+      "serviceRequired": true,
+      "setToSaveInstallMenu": true,
+      "sourceUrl": "https://raw.githubusercontent.com/preetknight/aiostreams-hindi-setup/main/hindi-premium-template.json"
     },
     "config": {
-      "variants": [
-        {
-          "id": "debrid-only",
-          "name": "Debrid Only",
-          "script": "# Debrid Only Variant. Disables all usenet/p2p/http related services and addons from your base config.\n\nset addonName = \"AIOStreams (Debrid Only)\"\nset excludedStreamTypes = [\"usenet\",\"stremio-usenet\",\"p2p\",\"http\",\"live\"]\nremove presets[*].options.services\ndisable services[id=aiostreams]\ndisable services[id=nzbdav]\ndisable services[id=altmount]\ndisable services[id=easynews]\ndisable services[id=stremio_nntp]\ndisable services[id=stremthru_newz]\ndisable presets[type=newznab]\ndisable presets[type=easynews-search]\ndisable presets[type=easynews]\ndisable presets[type=easynewsPlus]\ndisable presets[type=easynewsPlusPlus]\ndisable presets[type=nzbhydra]\ndisable presets[type=usenet-streamer]\ndisable presets[type=streamnzb]\ndisable presets[type=davex]\nremove presets[*].options.httpProviders\ndisable presets[type=yastream]\ndisable presets[type=hdhub]\ndisable presets[type=webstreamr]\ndisable presets[type=penguplay]"
-        },
-        {
-          "id": "usenet-only",
-          "name": "Usenet Only",
-          "script": "# Usenet Only Variant. Disables all debrid/p2p/http related services and addons from your base config.\n\nset addonName = \"AIOStreams (Usenet Only)\"\nset excludedStreamTypes = [\"debrid\", \"p2p\", \"live\", \"http\"]\ndisable services[id=realdebrid]\ndisable services[id=alldebrid]\ndisable services[id=premiumize]\ndisable services[id=debridlink]\ndisable services[id=offcloud]\ndisable services[id=putio]\ndisable services[id=easydebrid]\ndisable services[id=debrider]\ndisable services[id=pikpak]\ndisable services[id=seedr]\ndisable services[id=torrin]\ndisable presets[type=neko-bt]\ndisable presets[type=anime-tosho-new]\ndisable presets[type=animetosho]\ndisable presets[type=torznab]\ndisable presets[type=knaben]\ndisable presets[type=zilean]\ndisable presets[type=seadex]\ndisable presets[type=knaben]\ndisable presets[type=debridio]\ndisable presets[type=sootio]\ndisable presets[type=stremthruStore]\ndisable presets[type=torrentio]\ndisable presets[type=meteor]\ndisable presets[type=comet]\ndisable presets[type=stremthruTorz]\ndisable presets[type=mediafusion]\ndisable presets[type=torrents-db]\ndisable presets[type=peerflix]\ndisable presets[type=sootio]\nremove presets[*].options.httpProviders\ndisable presets[type=yastream]\ndisable presets[type=hdhub]\ndisable presets[type=penguplay]"
-        },
-        {
-          "id": "http-only",
-          "name": "HTTP Only",
-          "script": "# HTTP Only Variant. Disables all debrid/usenet/p2p related services and addons from your base config. Ensure you have HTTP addons in your base config, either by adding them from the Marketplace yourself, or by toggling \"Includes HTTP Addons\" inside SEL template's Preset Modification window.\n\nset addonName = \"AIOStreams (HTTP Only)\"\nset excludedStreamTypes = [\"usenet\",\"stremio-usenet\",\"debrid\",\"p2p\"]\ndisable excludedStreamExpressions[expression*=\"HTTP Backup\"]\ndisable excludedStreamExpressions[expression*=\"Cached Non-Usenet\"]\nremove presets[*].options.services\ndisable services[id=aiostreams]\ndisable services[id=nzbdav]\ndisable services[id=altmount]\ndisable services[id=easynews]\ndisable services[id=stremio_nntp]\ndisable services[id=stremthru_newz]\ndisable presets[type=library]\ndisable presets[type=stremthruStore]\ndisable presets[type=newznab]\ndisable presets[type=easynews-search]\ndisable presets[type=easynews]\ndisable presets[type=easynewsPlus]\ndisable presets[type=easynewsPlusPlus]\ndisable presets[type=nzbhydra]\ndisable presets[type=usenet-streamer]\ndisable presets[type=streamnzb]\ndisable presets[type=davex]\ndisable presets[type=neko-bt]\ndisable presets[type=anime-tosho-new]\ndisable presets[type=animetosho]\ndisable presets[type=torznab]\ndisable presets[type=knaben]\ndisable presets[type=zilean]\ndisable presets[type=seadex]\ndisable presets[type=knaben]\ndisable presets[type=debridio]\ndisable presets[type=stremthruStore]\ndisable presets[type=torrentio]\ndisable presets[type=meteor]\ndisable presets[type=comet]\ndisable presets[type=stremthruTorz]\ndisable presets[type=mediafusion]\ndisable presets[type=torrents-db]\ndisable presets[type=peerflix]\ndisable presets[type=newznab]\ndisable presets[type=easynews-search]\ndisable presets[type=easynews]\ndisable presets[type=easynewsPlus]\ndisable presets[type=easynewsPlusPlus]\ndisable presets[type=nzbhydra]\ndisable presets[type=usenet-streamer]\ndisable presets[type=streamnzb]\ndisable presets[type=davex]"
-        },
-        {
-          "id": "nuvio-instant",
-          "name": "Nuvio P2P Instant",
-          "script": "# Nuvio P2P Instant Variant. Inserts p2p-only scrapers, switches to \"Tamtaro (Nuvio P2P Instant)\" formatter, strips debrid/usenet/http services and addons, and disables seeder-specific filter & sorting.\n\nset addonName = \"AIOStreams (Instant)\"\nuse formatter \"Tamtaro (Nuvio P2P Instant)\"\nset excludedStreamTypes = [\"usenet\",\"stremio-usenet\",\"http\",\"live\"]\ndisable excludedStreamExpressions[expression*=\"P2P Backup\"]\ndisable services[*]\nremove sortCriteria.global[key=seeders]\nremove sortCriteria.cached[key=seeders]\nremove sortCriteria.uncached[key=seeders]\nadd selOverrides {\"expression\": \"[]\", \"exprNames\": [\"Low Seeders\"], \"disabled\": true}\ndisable presets[type=library]\ndisable presets[type=stremthruStore]\ndisable presets[type=neko-bt]\ndisable presets[type=anime-tosho-new]\ndisable presets[type=animetosho]\ndisable presets[type=torznab]\ndisable presets[type=newznab]\ndisable presets[type=knaben]\ndisable presets[type=zilean]\ndisable presets[type=seadex]\ndisable presets[type=knaben]\ndisable presets[type=debridio]\ndisable presets[type=easynews-search]\ndisable presets[type=easynews]\ndisable presets[type=easynewsPlus]\ndisable presets[type=easynewsPlusPlus]\ndisable presets[type=nzbhydra]\ndisable presets[type=usenet-streamer]\ndisable presets[type=streamnzb]\ndisable presets[type=davex]\ndisable presets[type=stremthruStore]\ndisable presets[type=torrentio]\ndisable presets[type=meteor]\ndisable presets[type=comet]\ndisable presets[type=stremthruTorz]\ndisable presets[type=mediafusion]\ndisable presets[type=torrents-db]\ndisable presets[type=peerflix]\ndisable presets[type=sootio]\nremove presets[*].options.httpProviders\ndisable presets[type=yastream]\ndisable presets[type=hdhub]\ndisable presets[type=penguplay]\nprepend presets\n  { \"type\": \"meteor\", \"instanceId\": \"064p2p\", \"enabled\": true, \"options\": { \"name\": \"Meteor\", \"timeout\": 5000, \"resources\": [\"stream\"], \"removeTrash\": false, \"useMultipleInstances\": false, \"mediaTypes\": [] }, \"category\": \"P2P\" },\n  { \"type\": \"comet\", \"instanceId\": \"b0fp2p\", \"enabled\": true, \"options\": { \"name\": \"Comet\", \"timeout\": 5000, \"resources\": [\"stream\"], \"removeTrash\": false, \"mediaTypes\": [], \"url\": \"\" }, \"category\": \"P2P\" },\n  { \"type\": \"stremthruTorz\", \"instanceId\": \"bb9p2p\", \"enabled\": true, \"options\": { \"name\": \"STorz\", \"timeout\": 5000, \"resources\": [\"stream\"], \"mediaTypes\": [], \"includeP2P\": true, \"useMultipleInstances\": false, \"url\": \"\" }, \"category\": \"P2P\" },\n  { \"type\": \"torrentio\", \"instanceId\": \"4efp2p\", \"enabled\": true, \"options\": { \"name\": \"Torrentio\", \"timeout\": 5000, \"resources\": [\"stream\"], \"providers\": [], \"useMultipleInstances\": false }, \"category\": \"P2P\" },\n  { \"type\": \"mediafusion\", \"instanceId\": \"276p2p\", \"enabled\": true, \"options\": { \"name\": \"MediaFusion\", \"timeout\": 5000, \"resources\": [\"stream\"], \"useCachedResultsOnly\": true, \"enableWatchlistCatalogs\": false, \"downloadViaBrowser\": false, \"contributorStreams\": false, \"certificationLevelsFilter\": [], \"nudityFilter\": [], \"mediaTypes\": [], \"url\": \"\" }, \"category\": \"P2P\" },\n  { \"type\": \"torrents-db\", \"instanceId\": \"a15p2p\", \"enabled\": true, \"options\": { \"name\": \"TorrentsDB\", \"timeout\": 5000, \"resources\": [\"stream\"], \"mediaTypes\": [], \"providers\": [], \"includeP2P\": true, \"useMultipleInstances\": false }, \"category\": \"P2P\" },\n  { \"type\": \"peerflix\", \"instanceId\": \"8b6p2p\", \"enabled\": true, \"options\": { \"name\": \"Peerflix\", \"timeout\": 5000, \"resources\": [\"stream\"], \"mediaTypes\": [], \"useMultipleInstances\": false, \"showTorrentLinks\": true }, \"category\": \"P2P\" }"
-        },
-        {
-          "id": "torbox-down",
-          "name": "Torbox Down",
-          "script": "# Auto-activates whenever Torbox is down. This variant disables Torbox service in your base config and auto-switches to fallback services. Ignore if you do not have Torbox service.\n\ndisable services[id=torbox]\nremove presets[*].options.services[=\"torbox\"]\nset excludedStreamTypes = [\"p2p\"]",
-          "when": "health('torbox-down')"
-        }
-      ],
       "showChanges": false,
       "addonName": "Hindi (Premium)",
       "addonLogo": "https://raw.githubusercontent.com/Tam-Taro/SEL-Filtering-and-Sorting/refs/heads/main/logo/aios.png",
-      "addonDescription": "Custom AIOStreams powered by Tamtaro SEL Setup v3.2.8. Features advanced filtering with Stream Expression Language and smart sorting with Vidhin's Regex Patterns. Your personal all-in-one setup for the perfect streaming experience.",
-      "appliedTemplates": [
-        {
-          "id": "tamtaro.complete",
-          "version": "3.2.8",
-          "url": "https://raw.githubusercontent.com/Tam-Taro/SEL-Filtering-and-Sorting/refs/heads/main/Tamtaro-All-Templates-for-AIOStreams.json"
-        },
-        {
-          "id": "builtin.debrid-starter",
-          "version": "1.0.1"
-        }
-      ],
+      "addonDescription": "Curated Hindi & Punjabi prioritized AIOStreams setup with 4K DV/HDR sorting, English fallback, Service Wrap, and clean stream badges.",
       "excludedResolutions": [],
       "includedResolutions": [],
       "requiredResolutions": [
@@ -534,80 +505,6 @@
       "precacheNextEpisode": false,
       "precacheSelector": "count(cached(streams)) == 0 ? uncached(streams) : []",
       "precacheSingleStream": true,
-      "services": [
-        {
-          "id": "torbox",
-          "enabled": false
-        },
-        {
-          "id": "realdebrid",
-          "enabled": false
-        },
-        {
-          "id": "alldebrid",
-          "enabled": false
-        },
-        {
-          "id": "premiumize",
-          "enabled": false
-        },
-        {
-          "id": "debridlink",
-          "enabled": false
-        },
-        {
-          "id": "stremio_nntp",
-          "enabled": false
-        },
-        {
-          "id": "nzbdav",
-          "enabled": false
-        },
-        {
-          "id": "aiostreams",
-          "enabled": false
-        },
-        {
-          "id": "altmount",
-          "enabled": false
-        },
-        {
-          "id": "offcloud",
-          "enabled": false
-        },
-        {
-          "id": "putio",
-          "enabled": false
-        },
-        {
-          "id": "easynews",
-          "enabled": false
-        },
-        {
-          "id": "easydebrid",
-          "enabled": false
-        },
-        {
-          "id": "debrider",
-          "enabled": false
-        },
-        {
-          "id": "pikpak",
-          "enabled": false
-        },
-        {
-          "id": "seedr",
-          "enabled": false
-        },
-        {
-          "id": "stremthru_newz",
-          "enabled": false
-        },
-        {
-          "id": "torrin",
-          "enabled": false
-        }
-      ],
       "presets": [
         {
           "type": "mediafusion",

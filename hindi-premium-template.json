@@ -6,7 +6,7 @@
       "description": "Hindi & Punjabi priority setup with automatic English fallback when Hindi is unavailable, 4K DV/HDR cascading, fake-Hindi regional filtering, full Service Wrap for reliable Debrid playback, and custom badge formatting.",
       "author": "preetknight",
       "source": "external",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "category": "AIO",
       "tags": [
         "Hindi",
@@ -313,6 +313,13 @@
           "exprNames": [
             "Radarr",
             "Bad Dual"
+          ],
+          "disabled": true
+        },
+        {
+          "expression": "[]",
+          "exprNames": [
+            "Health Checks"
           ],
           "disabled": true
         }

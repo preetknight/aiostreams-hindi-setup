@@ -6,7 +6,7 @@
       "description": "Strict Hindi, Punjabi & Urdu-origin 4K DV/HDR setup with TMDB language inference and native StremThru Torz 4K cached packs (returns 0 streams on English-only titles so Nuvio/Stremio falls through cleanly to English Premium), featuring surround audio tie-breakers, tiered parallel scraper groups, auto-failover, next-episode precaching, and ultra-minimal stream cards.",
       "author": "preetknight",
       "source": "external",
-      "version": "2.1.2",
+      "version": "2.1.3",
       "category": "AIO",
       "tags": [
         "Hindi",
@@ -181,6 +181,10 @@
           "enabled": true
         },
         {
+          "expression": "(originalLanguage == 'Urdu') ? merge(keyword(streams, 'filename,folderName', 'Rus', 'Russian', 'ColdFilm', 'LostFilm', 'PLSUB', 'FRENCH', 'TRUEFRENCH', 'GERMAN', 'SPANISH', 'ITALIAN', 'PORTUGUESE', 'ARABIC', 'TURKISH'), negate(keyword(language(streams, 'English'), 'filename,folderName', 'Urdu', 'Dual', 'Multi', 'Hindi', 'Hin'), language(streams, 'English'))) : negate(language(streams, 'Hindi', 'Punjabi'), streams)",
+          "enabled": true
+        },
+        {
           "expression": "negate(keyword(language(streams, 'Telugu', 'Tamil', 'Kannada', 'Malayalam', 'Marathi', 'Gujarati', 'Bengali'), 'filename,folderName', 'Hindi', 'Hin', 'Multi', 'Dual', 'Dubbed', 'Dub', 'Punjabi', 'Pan'), language(streams, 'Telugu', 'Tamil', 'Kannada', 'Malayalam', 'Marathi', 'Gujarati', 'Bengali'))",
           "enabled": true
         },
@@ -193,12 +197,7 @@
           "enabled": true
         }
       ],
-      "requiredStreamExpressions": [
-        {
-          "expression": "(originalLanguage == 'Urdu') ? negate(merge(keyword(streams, 'filename,folderName', 'Rus', 'Russian', 'ColdFilm', 'LostFilm', 'PLSUB', 'FRENCH', 'TRUEFRENCH', 'GERMAN', 'SPANISH', 'ITALIAN', 'PORTUGUESE', 'ARABIC', 'TURKISH'), negate(keyword(language(streams, 'English'), 'filename,folderName', 'Urdu', 'Dual', 'Multi', 'Hindi', 'Hin'), language(streams, 'English'))), streams) : language(streams, 'Hindi', 'Punjabi')",
-          "enabled": true
-        }
-      ],
+      "requiredStreamExpressions": [],
       "preferredStreamExpressions": [
         {
           "expression": "visualTag(streams, 'DV', 'HDR', 'HDR10+', 'HDR10', 'HLG')",

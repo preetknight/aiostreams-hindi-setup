@@ -3,10 +3,10 @@
     "metadata": {
       "id": "preetknight.english-premium",
       "name": "English (Premium) Setup",
-      "description": "Strict English-only 4K DV/HDR BluRay REMUX & WEB-DL setup designed for pure multi-addon auto-play (guards Indian movies against fake-English ESub rips and returns 0 streams when genuine English audio is unavailable), featuring surround audio tie-breakers, tiered parallel scraper groups, auto-failover, next-episode precaching, Service Wrap, and clean stream badges.",
+      "description": "Strict English-only 4K DV/HDR BluRay REMUX & WEB-DL setup with native StremThru Torz 4K cached packs and Indian-movie ESub guard (returns 0 streams when genuine English audio is unavailable), featuring surround audio tie-breakers, tiered parallel scraper groups, auto-failover, next-episode precaching, and ultra-minimal stream cards.",
       "author": "preetknight",
       "source": "external",
-      "version": "2.0.2",
+      "version": "2.1.0",
       "category": "AIO",
       "tags": [
         "English",
@@ -425,9 +425,14 @@
       },
       "serviceWrap": {
         "enabled": true,
+        "presets": [
+          "224",
+          "11b",
+          "80c"
+        ],
         "reconfigureService": true
       },
-      "addonDescription": "Strict English-only 4K DV/HDR BluRay REMUX & WEB-DL AIOStreams setup (returns 0 streams on pure regional/Indian titles without genuine English audio for clean multi-addon auto-play fallback), with Atmos/5.1 tie-breakers, tiered parallel groups, auto-failover, and clean stream badges."
+      "addonDescription": "Strict English-only 4K DV/HDR BluRay REMUX & WEB-DL AIOStreams setup (returns 0 streams on Indian titles without genuine English audio for clean multi-addon auto-play), with native StremThru Torz 4K cache, Atmos/5.1 tie-breakers, auto-failover, and ultra-minimal cards."
     }
   }
 ]

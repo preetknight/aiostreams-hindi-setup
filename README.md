@@ -1,4 +1,4 @@
-# AIOStreams Premium Templates — Hindi & English (`v2.0.2`)
+# AIOStreams Premium Templates — Hindi & English (`v2.1.0`)
 
 Ready-to-import, speed-optimized AIOStreams configuration templates for **Stremio** and **Nuvio**, engineered for **strict single-language 3-tier auto-play**, **4K DV/HDR sorting**, **tiered parallel scraper groups**, **auto-failover**, **next-episode precaching**, **surround audio tie-breakers**, and **clean stream badges**.
 
@@ -14,7 +14,7 @@ Strictly **Hindi, Punjabi & Urdu-origin titles** (using TMDB `originalLanguage` 
 https://raw.githubusercontent.com/preetknight/aiostreams-hindi-setup/main/hindi-premium-template.json
 ```
 
-### 2. English (Premium) Setup (`v2.0.2`)
+### 2. English (Premium) Setup (`v2.1.0`)
 Strictly **English only** — returns original **4K BluRay REMUX / DV / WEB-DL** English streams and blocks fake-English ESub rips or pure regional leaks on Indian titles (`0 streams` when genuine English audio is unavailable):
 ```text
 https://raw.githubusercontent.com/preetknight/aiostreams-hindi-setup/main/english-premium-template.json
@@ -49,7 +49,7 @@ Because Nuvio waits for allowed addons (up to `7s`) and selects strictly in inst
 
 ## Key Features Included in Both Templates
 
-- **Strict Single-Language Isolation (`v2.0.2`):**
+- **Strict Single-Language Isolation (`v2.1.0`):**
   - **Hindi (Premium):** `requiredLanguages: ["Hindi", "Punjabi"]` with regional fake-Hindi guard — zero English clutter when Hindi isn't available.
   - **English (Premium):** `requiredLanguages: ["English"]` with Indian-release ESub guard — zero regional/Bollywood leakage when genuine English audio isn't present.
 - **4K & Quality Hierarchy:**
@@ -57,7 +57,7 @@ Because Nuvio waits for allowed addons (up to `7s`) and selects strictly in inst
   - Safe 1080p SDR preference when available (never drops streams if only 1080p HDR exists).
 - **Speed & Reliability:**
   - **Tiered Parallel Groups:** Fast core (`MediaFusion` + `StremThru Torz` + `Torrentio`) with `Comet` as automatic fallback only when needed.
-  - **Full Service Wrap (`reconfigureService: true`):** Reliable instant Debrid playback across all scrapers.
+  - **Smart Service Wrap + Native StremThru Torz:** Wraps `MediaFusion`, `Torrentio`, and `Comet` for reliable instant Debrid playback while running `StremThru Torz` natively against your Debrid cache to unlock all cached 4K packs.
   - **Auto-Failover & Next-Episode Precaching:** Seamless fallback if a CDN link hiccups, plus background warming for the next episode while binge-watching.
   - **Clean Library Isolation:** Excludes Comet `DebridAccount` library results so dedicated library addons stay separate.
 

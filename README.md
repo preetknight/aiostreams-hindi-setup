@@ -1,6 +1,6 @@
-# AIOStreams Premium Templates — Hindi & English
+# AIOStreams Premium Templates — Hindi & English (`v2.0.0`)
 
-Ready-to-import, speed-optimized AIOStreams configuration templates for **Stremio** and **Nuvio**, featuring **4K DV/HDR sorting**, **tiered parallel scraper groups**, **auto-failover**, **next-episode precaching**, **surround audio tie-breakers**, and **clean stream badges**.
+Ready-to-import, speed-optimized AIOStreams configuration templates for **Stremio** and **Nuvio**, engineered for **strict single-language 3-tier auto-play**, **4K DV/HDR sorting**, **tiered parallel scraper groups**, **auto-failover**, **next-episode precaching**, **surround audio tie-breakers**, and **clean stream badges**.
 
 ---
 
@@ -8,17 +8,33 @@ Ready-to-import, speed-optimized AIOStreams configuration templates for **Stremi
 
 Copy and paste either URL inside AIOStreams **Templates -> Import from URL**:
 
-### 1. Hindi (Premium) Setup (`v1.4.2`)
-Best as your primary addon — prioritizes **Hindi & Punjabi** (with automatic **English fallback** when Hindi is unavailable):
+### 1. Hindi (Premium) Setup (`v2.0.0`)
+Strictly **Hindi & Punjabi only** — returns `0 streams` when neither Hindi nor Punjabi audio is available so multi-addon auto-play falls through cleanly to your next addon:
 ```text
 https://raw.githubusercontent.com/preetknight/aiostreams-hindi-setup/main/hindi-premium-template.json
 ```
 
-### 2. English (Premium) Setup (`v1.0.0`)
-Best for original **English 4K BluRay REMUX / DV** playback on Hollywood & global titles, while keeping clean **4K Hindi** on Indian movies (blocking pure regional leaks):
+### 2. English (Premium) Setup (`v2.0.0`)
+Strictly **English only** — returns original **4K BluRay REMUX / DV / WEB-DL** English streams and blocks fake-English ESub rips or pure regional leaks on Indian titles (`0 streams` when genuine English audio is unavailable):
 ```text
 https://raw.githubusercontent.com/preetknight/aiostreams-hindi-setup/main/english-premium-template.json
 ```
+
+---
+
+## Recommended 3-Tier Auto-Play Setup (Nuvio / Stremio)
+
+Install both addons alongside your personal Debrid library addon and order them according to your language preference:
+
+- **Hindi-First Profile:** `1. Library Addon` ➔ `2. Hindi (Premium)` ➔ `3. English (Premium)`
+- **English-First Profile:** `1. Library Addon` ➔ `2. English (Premium)` ➔ `3. Hindi (Premium)`
+
+In **Nuvio → Playback Settings**:
+- **Auto Stream Selection:** `Auto-play first source` (`First stream` on mobile)
+- **Allowed Addons:** Enable your Library Addon + `Hindi (Premium)` + `English (Premium)`
+- **Stream Selection Timeout:** `7s`
+
+Because Nuvio waits for allowed addons (up to `7s`) and selects strictly in installed addon order, each tier hands off cleanly to the next whenever a title isn't available in that language.
 
 ---
 
@@ -33,9 +49,9 @@ https://raw.githubusercontent.com/preetknight/aiostreams-hindi-setup/main/englis
 
 ## Key Features Included in Both Templates
 
-- **Smart Language Curation:**
-  - **Hindi (Premium):** Hindi & Punjabi top priority, hides English-only when Hindi exists, and falls back to English automatically if a title has no Hindi track yet.
-  - **English (Premium):** Strict English priority on Hollywood & global titles, with smart Indian-aware Hindi support on Indian releases so low-res ESub rips or pure regional tracks never break 4K results.
+- **Strict Single-Language Isolation (`v2.0.0`):**
+  - **Hindi (Premium):** `requiredLanguages: ["Hindi", "Punjabi"]` with regional fake-Hindi guard — zero English clutter when Hindi isn't available.
+  - **English (Premium):** `requiredLanguages: ["English"]` with Indian-release ESub guard — zero regional/Bollywood leakage when genuine English audio isn't present.
 - **4K & Quality Hierarchy:**
   - Cached streams first ➔ `4K (2160p)` ➔ `DV / HDR10+ / HDR10` ➔ `BluRay REMUX > BluRay > WEB-DL` ➔ highest bitrate ➔ `Atmos / TrueHD / 7.1 / 5.1` audio & `HEVC` tie-breakers.
   - Safe 1080p SDR preference when available (never drops streams if only 1080p HDR exists).

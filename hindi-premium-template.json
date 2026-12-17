@@ -3,10 +3,10 @@
     "metadata": {
       "id": "preetknight.hindi-premium",
       "name": "Hindi (Premium) Setup",
-      "description": "Fast Hindi & Punjabi priority setup with automatic English fallback, 4K DV/HDR cascading, surround audio tie-breakers, tiered parallel scraper groups, auto-failover, next-episode precaching, Service Wrap, and clean stream badges.",
+      "description": "Strict Hindi & Punjabi 4K DV/HDR setup designed for pure multi-addon auto-play (returns 0 streams when Hindi/Punjabi is unavailable so Nuvio/Stremio falls through cleanly to English Premium), featuring surround audio tie-breakers, tiered parallel scraper groups, auto-failover, next-episode precaching, Service Wrap, and clean stream badges.",
       "author": "preetknight",
       "source": "external",
-      "version": "1.4.2",
+      "version": "2.0.0",
       "category": "AIO",
       "tags": [
         "Hindi",
@@ -21,9 +21,9 @@
     },
     "config": {
       "showChanges": false,
-      "addonName": "Hindi (Premium)",
+      "addonName": "AIOStreams",
       "addonLogo": "https://raw.githubusercontent.com/Tam-Taro/SEL-Filtering-and-Sorting/refs/heads/main/logo/aios.png",
-      "addonDescription": "Fast Hindi & Punjabi prioritized AIOStreams setup with 4K DV/HDR sorting, English fallback, Atmos/5.1 tie-breakers, tiered parallel groups, auto-failover, and clean stream badges.",
+      "addonDescription": "Strict Hindi & Punjabi 4K DV/HDR AIOStreams setup (returns 0 streams when Hindi/Punjabi is unavailable for clean multi-addon auto-play fallback), with Atmos/5.1 tie-breakers, tiered parallel groups, auto-failover, and clean stream badges.",
       "excludedResolutions": [],
       "includedResolutions": [],
       "requiredResolutions": [
@@ -62,8 +62,7 @@
       "includedLanguages": [],
       "requiredLanguages": [
         "Hindi",
-        "Punjabi",
-        "English"
+        "Punjabi"
       ],
       "preferredLanguages": [
         "Hindi",
@@ -187,11 +186,7 @@
           "enabled": true
         },
         {
-          "expression": "count(language(streams, 'Hindi', 'Punjabi')) > 0 ? negate(language(streams, 'Hindi', 'Punjabi'), streams) : []",
-          "enabled": true
-        },
-        {
-          "expression": "count(resolution(streams, '2160p')) > 0 ? resolution(streams, '1440p', '1080p', '720p', '576p', '480p', '360p', '240p', '144p', 'Unknown') : (count(resolution(streams, '1080p')) > 0 ? resolution(streams, '720p', '576p', '480p', '360p', '240p', '144p', 'Unknown') : [])",
+          "expression": "count(resolution(streams, '2160p')) > 0 ? resolution(streams, '1440p', '1080p', '720p', '576p', '480p', '360p', '240p', '144p', 'Unknown') : (count(resolution(streams, '1080p')) > 0 ? resolution(streams, '720p', '576p', '480p', '360p', '240p', '144p', 'Unknown') : (count(resolution(streams, '720p')) > 0 ? resolution(streams, '576p', '480p', '360p', '240p', '144p', 'Unknown') : []))",
           "enabled": true
         },
         {
@@ -213,12 +208,12 @@
       "includedStreamExpressions": [],
       "rankedStreamExpressions": [
         {
-          "expression": "/*#\ud835\ude85\ud835\ude92\ud835\ude8d\ud835\ude91\ud835\ude92\ud835\ude97'\ud835\ude9c \ud835\ude81\ud835\ude8e\ud835\ude90\ud835\ude8e\ud835\udea1\ud835\ude8e\ud835\ude9c \u2014 \ud835\ude74\ud835\ude97\ud835\ude90\ud835\ude95\ud835\ude92\ud835\ude9c\ud835\ude91 \ud835\ude81\ud835\ude8a\ud835\ude97\ud835\ude94\ud835\ude8e\ud835\ude8d \ud835\ude82\ud835\ude9d\ud835\ude9b\ud835\ude8e\ud835\ude8a\ud835\ude96 \ud835\ude74\ud835\udea1\ud835\ude99\ud835\ude9b\ud835\ude8e\ud835\ude9c\ud835\ude9c\ud835\ude92\ud835\ude98\ud835\ude97\ud835\ude9c (\ud835\ude9c\ud835\udea2\ud835\ude97\ud835\ude8c\ud835\ude8e\ud835\ude8d). \ud835\ude84\ud835\ude9c\ud835\ude8e\ud835\ude8d \ud835\ude9d\ud835\ude98 \ud835\ude9c\ud835\ude8c\ud835\ude98\ud835\ude9b\ud835\ude8e \ud835\ude8a\ud835\ude97\ud835\ude8d \ud835\ude9d\ud835\ude8a\ud835\ude90 \ud835\ude9c\ud835\ude9d\ud835\ude9b\ud835\ude8e\ud835\ude8a\ud835\ude96\ud835\ude9c, \ud835\ude9f\ud835\ude92\ud835\ude9c\ud835\ude92\ud835\ude8b\ud835\ude95\ud835\ude8e \ud835\ude92\ud835\ude97 \ud835\ude8f\ud835\ude98\ud835\ude9b\ud835\ude96\ud835\ude8a\ud835\ude9d\ud835\ude9d\ud835\ude8e\ud835\ude9b.*/ []",
+          "expression": "/*#𝚅𝚒𝚍𝚑𝚒𝚗'𝚜 𝚁𝚎𝚐𝚎𝚡𝚎𝚜 — 𝙴𝚗𝚐𝚕𝚒𝚜𝚑 𝚁𝚊𝚗𝚔𝚎𝚍 𝚂𝚝𝚛𝚎𝚊𝚖 𝙴𝚡𝚙𝚛𝚎𝚜𝚜𝚒𝚘𝚗𝚜 (𝚜𝚢𝚗𝚌𝚎𝚍). 𝚄𝚜𝚎𝚍 𝚝𝚘 𝚜𝚌𝚘𝚛𝚎 𝚊𝚗𝚍 𝚝𝚊𝚐 𝚜𝚝𝚛𝚎𝚊𝚖𝚜, 𝚟𝚒𝚜𝚒𝚋𝚕𝚎 𝚒𝚗 𝚏𝚘𝚛𝚖𝚊𝚝𝚝𝚎𝚛.*/ []",
           "score": 0,
           "enabled": true
         },
         {
-          "expression": "/*\ud835\ude90\ud835\ude92\ud835\ude9d\ud835\ude91\ud835\ude9e\ud835\ude8b.\ud835\ude8c\ud835\ude98\ud835\ude96/Vidhin05/Releases-Regex \ud835\ude8f\ud835\ude98\ud835\ude9b \ud835\ude8f\ud835\ude9e\ud835\ude95\ud835\ude95 \ud835\ude90\ud835\ude9e\ud835\ude92\ud835\ude8d\ud835\ude8e*/ []",
+          "expression": "/*𝚐𝚒𝚝𝚑𝚞𝚋.𝚌𝚘𝚖/Vidhin05/Releases-Regex 𝚏𝚘𝚛 𝚏𝚞𝚕𝚕 𝚐𝚞𝚒𝚍𝚎*/ []",
           "score": 0,
           "enabled": true
         },
@@ -228,7 +223,7 @@
           "enabled": true
         },
         {
-          "expression": "/*#\ud835\ude75\ud835\ude98\ud835\ude9b \ud835\ude7d\ud835\ude98\ud835\ude9e\ud835\ude9b: \ud835\ude70\ud835\ude97\ud835\ude92\ud835\ude96\ud835\ude8e \ud835\ude82\ud835\ude9e\ud835\ude8b \ud835\ude7b\ud835\ude8e\ud835\ude9f\ud835\ude8e\ud835\ude95\ud835\ude9c \ud835\ude9f1.0.0 [\ud835\ude90\ud835\ude92\ud835\ude9d.\ud835\ude9d\ud835\ude8a\ud835\ude96\ud835\ude9d\ud835\ude8a\ud835\ude9b\ud835\ude98.\ud835\ude8d\ud835\ude8e]*/ []",
+          "expression": "/*#𝙵𝚘𝚛 𝙽𝚘𝚞𝚛: 𝙰𝚗𝚒𝚖𝚎 𝚂𝚞𝚋 𝙻𝚎𝚟𝚎𝚕𝚜 𝚟1.0.0 [𝚐𝚒𝚝.𝚝𝚊𝚖𝚝𝚊𝚛𝚘.𝚍𝚎]*/ []",
           "score": 0,
           "enabled": true
         }
@@ -329,15 +324,10 @@
         "id": "custom",
         "definitions": {
           "custom": {
-            "name": "{addon.name::~Library[\"\u26a1 \"||\"{service.cached::istrue[\"\u26a1 \"||\"\"]}{service.cached::isfalse[\"\u23f3 \"||\"\"]}\"]}{stream.resolution::exists[\"{stream.resolution::replace('2160p','4K')::replace('1440p','2K')::replace('1080p','1080p')::replace('720p','720p')}\"||\"Unknown\"]}{stream.visualTags::exists[\" {stream.visualTags::join(' ')}\"||\"\"]}",
-            "description": "\ud83d\udcbf {?{stream.quality}?}{stream.encode::exists[\" \u2022 {stream.encode}\"||\"\"]}{stream.audioChannels::exists[\" ({stream.audioChannels::first})\"||\"\"]}\n\ud83c\udfac {stream.title::title}{stream.seasonEpisode::exists[\" \u2022 {stream.seasonEpisode::join(' ')}\"||\"\"]}{metadata.queryType::~movie::and::stream.seasonEpisode::exists::isfalse[\"{stream.year::exists[\" ({stream.year})\"||\"\"]}\"||\"\"]}\n{metadata.queryType::~movie[\"{tools.removeLine}\"||\"{stream.seasonPack::istrue::or::stream.folderSize::>0[\"\ud83d\udce6 Series Pack: {stream.formattedFolderSeasons::exists[\"{stream.formattedFolderSeasons}\"||\"{stream.folderName::exists::and::metadata.latestSeason::>1[\"S01-{metadata.latestSeason::>9[\"{metadata.latestSeason}\"||\"0{metadata.latestSeason}\"]}\"||\"{stream.formattedSeasons::exists[\"{stream.formattedSeasons}\"||\"Yes\"]}\"]}\"]} \u2022 Pack Size: {stream.folderSize::sbytes}\"||\"{tools.removeLine}\"]}\"]}\n{metadata.queryType::~movie[\"\ud83d\udcbe Size: {stream.size::sbytes}\"||\"{stream.seasonPack::istrue::or::stream.folderSize::>0[\"\ud83d\udcbe Episode Size: {stream.size::sbytes}\"||\"\ud83d\udcbe Size: {stream.size::sbytes}\"]}\"]}\n{stream.languages::exists[\"\ud83c\udf10 {stream.languages::join(', ')}\"||\"\"]}\n\u2699\ufe0f {addon.name}{stream.indexer::exists[\" \u2022 {stream.indexer}\"||\"\"]}"
+            "name": "{addon.name::~Library[\"⚡ \"||\"{service.cached::istrue[\"⚡ \"||\"\"]}{service.cached::isfalse[\"⏳ \"||\"\"]}\"]}{stream.resolution::exists[\"{stream.resolution::replace('2160p','4K')::replace('1440p','2K')::replace('1080p','1080p')::replace('720p','720p')}\"||\"Unknown\"]}{stream.visualTags::exists[\" {stream.visualTags::join(' ')}\"||\"\"]}",
+            "description": "💿 {?{stream.quality}?}{stream.encode::exists[\" • {stream.encode}\"||\"\"]}{stream.audioChannels::exists[\" ({stream.audioChannels::first})\"||\"\"]}\n🎬 {stream.title::title}{stream.seasonEpisode::exists[\" • {stream.seasonEpisode::join(' ')}\"||\"\"]}{metadata.queryType::~movie::and::stream.seasonEpisode::exists::isfalse[\"{stream.year::exists[\" ({stream.year})\"||\"\"]}\"||\"\"]}\n{metadata.queryType::~movie[\"{tools.removeLine}\"||\"{stream.seasonPack::istrue::or::stream.folderSize::>0[\"📦 Series Pack: {stream.formattedFolderSeasons::exists[\"{stream.formattedFolderSeasons}\"||\"{stream.folderName::exists::and::metadata.latestSeason::>1[\"S01-{metadata.latestSeason::>9[\"{metadata.latestSeason}\"||\"0{metadata.latestSeason}\"]}\"||\"{stream.formattedSeasons::exists[\"{stream.formattedSeasons}\"||\"Yes\"]}\"]}\"]} • Pack Size: {stream.folderSize::sbytes}\"||\"{tools.removeLine}\"]}\"]}\n{metadata.queryType::~movie[\"💾 Size: {stream.size::sbytes}\"||\"{stream.seasonPack::istrue::or::stream.folderSize::>0[\"💾 Episode Size: {stream.size::sbytes}\"||\"💾 Size: {stream.size::sbytes}\"]}\"]}\n{stream.languages::exists[\"🌐 {stream.languages::join(', ')}\"||\"\"]}\n⚙️ {addon.name}{stream.indexer::exists[\" • {stream.indexer}\"||\"\"]}"
           }
         }
-      },
-      "proxy": {
-        "id": "builtin",
-        "proxiedAddons": [],
-        "proxiedServices": []
       },
       "resultLimits": {
         "global": 15,

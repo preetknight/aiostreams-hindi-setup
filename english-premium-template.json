@@ -3,17 +3,16 @@
     "metadata": {
       "id": "preetknight.english-premium",
       "name": "English (Premium) Setup",
-      "description": "Fast English-first 4K DV/HDR BluRay REMUX & WEB-DL setup with smart Indian-content Hindi support (blocking pure regional leaks), surround audio tie-breakers, tiered parallel scraper groups, auto-failover, next-episode precaching, and clean stream badges.",
+      "description": "Strict English-only 4K DV/HDR BluRay REMUX & WEB-DL setup designed for pure multi-addon auto-play (guards Indian movies against fake-English ESub rips and returns 0 streams when genuine English audio is unavailable), featuring surround audio tie-breakers, tiered parallel scraper groups, auto-failover, next-episode precaching, Service Wrap, and clean stream badges.",
       "author": "preetknight",
       "source": "external",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "category": "AIO",
       "tags": [
         "English",
         "4K",
         "Debrid",
-        "REMUX",
-        "Hindi"
+        "REMUX"
       ],
       "serviceRequired": true,
       "setToSaveInstallMenu": true,
@@ -57,14 +56,10 @@
       "excludedLanguages": [],
       "includedLanguages": [],
       "requiredLanguages": [
-        "English",
-        "Hindi",
-        "Punjabi"
+        "English"
       ],
       "preferredLanguages": [
-        "English",
-        "Hindi",
-        "Punjabi"
+        "English"
       ],
       "excludedVisualTags": [
         "3D"
@@ -145,11 +140,7 @@
           "enabled": true
         },
         {
-          "expression": "negate(keyword(language(streams, 'Telugu', 'Tamil', 'Kannada', 'Malayalam', 'Marathi', 'Gujarati', 'Bengali'), 'filename,folderName', 'English', 'Eng', 'Hindi', 'Hin', 'Multi', 'Dual', 'Dubbed', 'Dub', 'Punjabi', 'Pan'), language(streams, 'Telugu', 'Tamil', 'Kannada', 'Malayalam', 'Marathi', 'Gujarati', 'Bengali'))",
-          "enabled": true
-        },
-        {
-          "expression": "(originalLanguage in ['Hindi', 'Punjabi', 'Telugu', 'Tamil', 'Malayalam', 'Kannada', 'Marathi', 'Gujarati', 'Bengali']) ? (count(language(streams, 'Hindi', 'Punjabi')) > 0 ? negate(language(streams, 'Hindi', 'Punjabi'), streams) : []) : (count(language(streams, 'English')) > 0 ? negate(language(streams, 'English'), streams) : [])",
+          "expression": "(originalLanguage in ['Hindi', 'Punjabi', 'Telugu', 'Tamil', 'Malayalam', 'Kannada', 'Marathi', 'Gujarati', 'Bengali']) ? negate(keyword(streams, 'filename,folderName', 'English', 'Eng'), streams) : []",
           "enabled": true
         },
         {
@@ -187,7 +178,7 @@
             "addons": [
               "11b"
             ],
-            "condition": "count(resolution(language(totalStreams, 'English'), '2160p')) < 2 and count(language(totalStreams, 'English', 'Hindi', 'Punjabi')) < 3"
+            "condition": "count(resolution(language(totalStreams, 'English'), '2160p')) < 2 and count(language(totalStreams, 'English')) < 3"
           }
         ],
         "behaviour": "parallel",
@@ -246,15 +237,10 @@
         "id": "custom",
         "definitions": {
           "custom": {
-            "name": "{service.cached::istrue[\"\u26a1 \"||\"\"]}{service.cached::isfalse[\"\u23f3 \"||\"\"]}{stream.resolution::exists[\"{stream.resolution::replace('2160p','4K')::replace('1440p','2K')::replace('1080p','1080p')::replace('720p','720p')}\"||\"Unknown\"]}{stream.visualTags::exists[\" {stream.visualTags::join(' ')}\"||\"\"]}",
-            "description": "\ud83d\udcbf {?{stream.quality}?}{stream.encode::exists[\" \u2022 {stream.encode}\"||\"\"]}{stream.audioChannels::exists[\" ({stream.audioChannels::first})\"||\"\"]}\n\ud83c\udfac {stream.title::title}{stream.seasonEpisode::exists[\" \u2022 {stream.seasonEpisode::join(' ')}\"||\"\"]}{metadata.queryType::~movie::and::stream.seasonEpisode::exists::isfalse[\"{stream.year::exists[\" ({stream.year})\"||\"\"]}\"||\"\"]}\n{metadata.queryType::~movie[\"{tools.removeLine}\"||\"{stream.seasonPack::istrue::or::stream.folderSize::>0[\"\ud83d\udce6 Series Pack: {stream.formattedFolderSeasons::exists[\"{stream.formattedFolderSeasons}\"||\"{stream.folderName::exists::and::metadata.latestSeason::>1[\"S01-{metadata.latestSeason::>9[\"{metadata.latestSeason}\"||\"0{metadata.latestSeason}\"]}\"||\"{stream.formattedSeasons::exists[\"{stream.formattedSeasons}\"||\"Yes\"]}\"]}\"]} \u2022 Pack Size: {stream.folderSize::sbytes}\"||\"{tools.removeLine}\"]}\"]}\n{metadata.queryType::~movie[\"\ud83d\udcbe Size: {stream.size::sbytes}\"||\"{stream.seasonPack::istrue::or::stream.folderSize::>0[\"\ud83d\udcbe Episode Size: {stream.size::sbytes}\"||\"\ud83d\udcbe Size: {stream.size::sbytes}\"]}\"]}\n{stream.languages::exists[\"\ud83c\udf10 {stream.languages::join(', ')}\"||\"\"]}\n\u2699\ufe0f {addon.name}{stream.indexer::exists[\" \u2022 {stream.indexer}\"||\"\"]}"
+            "name": "{service.cached::istrue[\"⚡ \"||\"\"]}{service.cached::isfalse[\"⏳ \"||\"\"]}{stream.resolution::exists[\"{stream.resolution::replace('2160p','4K')::replace('1440p','2K')::replace('1080p','1080p')::replace('720p','720p')}\"||\"Unknown\"]}{stream.visualTags::exists[\" {stream.visualTags::join(' ')}\"||\"\"]}",
+            "description": "💿 {?{stream.quality}?}{stream.encode::exists[\" • {stream.encode}\"||\"\"]}{stream.audioChannels::exists[\" ({stream.audioChannels::first})\"||\"\"]}\n🎬 {stream.title::title}{stream.seasonEpisode::exists[\" • {stream.seasonEpisode::join(' ')}\"||\"\"]}{metadata.queryType::~movie::and::stream.seasonEpisode::exists::isfalse[\"{stream.year::exists[\" ({stream.year})\"||\"\"]}\"||\"\"]}\n{metadata.queryType::~movie[\"{tools.removeLine}\"||\"{stream.seasonPack::istrue::or::stream.folderSize::>0[\"📦 Series Pack: {stream.formattedFolderSeasons::exists[\"{stream.formattedFolderSeasons}\"||\"{stream.folderName::exists::and::metadata.latestSeason::>1[\"S01-{metadata.latestSeason::>9[\"{metadata.latestSeason}\"||\"0{metadata.latestSeason}\"]}\"||\"{stream.formattedSeasons::exists[\"{stream.formattedSeasons}\"||\"Yes\"]}\"]}\"]} • Pack Size: {stream.folderSize::sbytes}\"||\"{tools.removeLine}\"]}\"]}\n{metadata.queryType::~movie[\"💾 Size: {stream.size::sbytes}\"||\"{stream.seasonPack::istrue::or::stream.folderSize::>0[\"💾 Episode Size: {stream.size::sbytes}\"||\"💾 Size: {stream.size::sbytes}\"]}\"]}\n{stream.languages::exists[\"🌐 {stream.languages::join(', ')}\"||\"\"]}\n⚙️ {addon.name}{stream.indexer::exists[\" • {stream.indexer}\"||\"\"]}"
           }
         }
-      },
-      "proxy": {
-        "id": "builtin",
-        "proxiedAddons": [],
-        "proxiedServices": []
       },
       "resultLimits": {
         "global": 15,
@@ -441,8 +427,7 @@
         "enabled": true,
         "reconfigureService": true
       },
-      "addonName": "English (Premium)",
-      "addonDescription": "Fast English-first 4K DV/HDR AIOStreams setup with Indian-aware Hindi support, Atmos/5.1 tie-breakers, tiered parallel groups, auto-failover, and clean stream badges."
+      "addonDescription": "Strict English-only 4K DV/HDR BluRay REMUX & WEB-DL AIOStreams setup (returns 0 streams on pure regional/Indian titles without genuine English audio for clean multi-addon auto-play fallback), with Atmos/5.1 tie-breakers, tiered parallel groups, auto-failover, and clean stream badges."
     }
   }
 ]

@@ -6,7 +6,7 @@
       "description": "Strict Hindi, Punjabi & Urdu-origin 4K DV/HDR setup with TMDB language inference and native StremThru Torz 4K cached packs (returns 0 streams on English-only titles so Nuvio/Stremio falls through cleanly to English Premium), featuring surround audio tie-breakers, tiered parallel scraper groups, auto-failover, next-episode precaching, and ultra-minimal stream cards.",
       "author": "preetknight",
       "source": "external",
-      "version": "2.1.1",
+      "version": "2.1.2",
       "category": "AIO",
       "tags": [
         "Hindi",
@@ -30,12 +30,14 @@
         "2160p",
         "1440p",
         "1080p",
+        "720p",
         "Unknown"
       ],
       "preferredResolutions": [
         "2160p",
         "1440p",
-        "1080p"
+        "1080p",
+        "720p"
       ],
       "excludedQualities": [
         "CAM",

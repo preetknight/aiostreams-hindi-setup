@@ -8,7 +8,7 @@ Ready-to-import, speed-optimized AIOStreams configuration templates for **Stremi
 
 Copy and paste either URL inside AIOStreams **Templates -> Import from URL**:
 
-### 1. Hindi (Premium) Setup (`v2.1.1`)
+### 1. Hindi (Premium) Setup (`v2.1.2`)
 Strictly **Hindi, Punjabi & Urdu-origin titles** (using TMDB `originalLanguage` + `languageInference`, plus native StremThru Torz 4K cache) — returns `0 streams` on English-only titles so multi-addon auto-play falls through cleanly to your next addon:
 ```text
 https://raw.githubusercontent.com/preetknight/aiostreams-hindi-setup/main/hindi-premium-template.json

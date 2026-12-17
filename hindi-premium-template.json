@@ -6,7 +6,7 @@
       "description": "Fast Hindi & Punjabi priority setup with automatic English fallback when Hindi is unavailable, 4K DV/HDR cascading, fake-Hindi regional filtering, full Service Wrap, result limits, smartDetect dedup, and custom badge formatting.",
       "author": "preetknight",
       "source": "external",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "category": "AIO",
       "tags": [
         "Hindi",
@@ -157,6 +157,10 @@
       "excludeUncachedFromStreamTypes": [],
       "excludeUncachedMode": "or",
       "excludedStreamExpressions": [
+        {
+          "expression": "merge(library(streams), keyword(addon(streams, 'Comet'), 'indexer', 'DebridAccount'))",
+          "enabled": true
+        },
         {
           "expression": "negate(keyword(language(streams, 'Telugu', 'Tamil', 'Kannada', 'Malayalam', 'Marathi', 'Gujarati', 'Bengali'), 'filename,folderName', 'Hindi', 'Hin', 'Multi', 'Dual', 'Dubbed', 'Dub', 'Punjabi', 'Pan'), language(streams, 'Telugu', 'Tamil', 'Kannada', 'Malayalam', 'Marathi', 'Gujarati', 'Bengali'))",
           "enabled": true

@@ -3,10 +3,10 @@
     "metadata": {
       "id": "preetknight.hindi-premium",
       "name": "Hindi (Premium) Setup",
-      "description": "Fast Hindi & Punjabi priority setup with automatic English fallback when Hindi is unavailable, 4K DV/HDR cascading, fake-Hindi regional filtering, full Service Wrap, result limits, smartDetect dedup, and custom badge formatting.",
+      "description": "Fast Hindi & Punjabi priority setup with tiered parallel scraper groups, auto-failover, next-episode precaching, English fallback, 4K DV/HDR cascading, Service Wrap, and clean stream badges.",
       "author": "preetknight",
       "source": "external",
-      "version": "1.3.1",
+      "version": "1.4.0",
       "category": "AIO",
       "tags": [
         "Hindi",
@@ -23,7 +23,7 @@
       "showChanges": false,
       "addonName": "Hindi (Premium)",
       "addonLogo": "https://raw.githubusercontent.com/Tam-Taro/SEL-Filtering-and-Sorting/refs/heads/main/logo/aios.png",
-      "addonDescription": "Fast, lightweight Hindi & Punjabi prioritized AIOStreams setup with 4K DV/HDR sorting, English fallback, Service Wrap, smartDetect dedup, and clean stream badges.",
+      "addonDescription": "Fast Hindi & Punjabi prioritized AIOStreams setup with tiered parallel groups, auto-failover, next-episode precaching, 4K DV/HDR sorting, English fallback, and clean stream badges.",
       "excludedResolutions": [],
       "includedResolutions": [],
       "requiredResolutions": [
@@ -158,7 +158,7 @@
       "excludeUncachedMode": "or",
       "excludedStreamExpressions": [
         {
-          "expression": "merge(library(streams), keyword(addon(streams, 'Comet'), 'indexer', 'DebridAccount'))",
+          "expression": "merge(library(streams), indexer(streams, 'DebridAccount|torbox', 'DebridAccount|realdebrid', 'DebridAccount|alldebrid', 'DebridAccount|premiumize', 'DebridAccount|debridlink', 'DebridAccount|easydebrid', 'DebridAccount|offcloud', 'DebridAccount|pikpak', 'DebridAccount|debrider'))",
           "enabled": true
         },
         {
@@ -226,7 +226,25 @@
         "condition": ""
       },
       "groups": {
-        "enabled": false
+        "enabled": true,
+        "groupings": [
+          {
+            "addons": [
+              "224",
+              "29d",
+              "80c"
+            ],
+            "condition": "true"
+          },
+          {
+            "addons": [
+              "c9f"
+            ],
+            "condition": "count(cached(resolution(language(totalStreams, 'Hindi', 'Punjabi'), '2160p'))) == 0 and count(cached(language(totalStreams, 'Hindi', 'Punjabi'))) < 2"
+          }
+        ],
+        "behaviour": "parallel",
+        "onConditionFailure": "includeFinished"
       },
       "sortCriteria": {
         "global": [
@@ -409,7 +427,7 @@
       "areYouStillThere": {
         "enabled": false
       },
-      "precacheNextEpisode": false,
+      "precacheNextEpisode": true,
       "precacheSelector": "count(cached(streams)) == 0 ? uncached(streams) : []",
       "precacheSingleStream": true,
       "presets": [
@@ -510,14 +528,14 @@
         ]
       },
       "autoRemoveDownloads": false,
-      "checkOwned": true,
+      "checkOwned": false,
       "failover": {
-        "enabled": false,
+        "enabled": true,
         "contentTypes": [
           "debrid"
         ],
-        "allowCrossType": true,
-        "maxAttempts": 5,
+        "allowCrossType": false,
+        "maxAttempts": 4,
         "parallel": 2,
         "position": "beforeLimiting",
         "precacheFailover": false,

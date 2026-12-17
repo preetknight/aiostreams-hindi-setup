@@ -3,10 +3,10 @@
     "metadata": {
       "id": "preetknight.hindi-premium",
       "name": "Hindi (Premium) Setup",
-      "description": "Fast Hindi & Punjabi priority setup with tiered parallel scraper groups, auto-failover, next-episode precaching, English fallback, 4K DV/HDR cascading, Service Wrap, and clean stream badges.",
+      "description": "Fast Hindi & Punjabi priority setup with automatic English fallback, 4K DV/HDR cascading, surround audio tie-breakers, tiered parallel scraper groups, auto-failover, next-episode precaching, Service Wrap, and clean stream badges.",
       "author": "preetknight",
       "source": "external",
-      "version": "1.4.1",
+      "version": "1.4.2",
       "category": "AIO",
       "tags": [
         "Hindi",
@@ -23,7 +23,7 @@
       "showChanges": false,
       "addonName": "Hindi (Premium)",
       "addonLogo": "https://raw.githubusercontent.com/Tam-Taro/SEL-Filtering-and-Sorting/refs/heads/main/logo/aios.png",
-      "addonDescription": "Custom AIOStreams powered by Tamtaro SEL Setup v3.2.8. Features advanced filtering with Stream Expression Language and smart sorting with Vidhin's Regex Patterns. Your personal all-in-one setup for the perfect streaming experience.",
+      "addonDescription": "Fast Hindi & Punjabi prioritized AIOStreams setup with 4K DV/HDR sorting, English fallback, Atmos/5.1 tie-breakers, tiered parallel groups, auto-failover, and clean stream badges.",
       "excludedResolutions": [],
       "includedResolutions": [],
       "requiredResolutions": [
@@ -93,11 +93,28 @@
       "excludedAudioTags": [],
       "includedAudioTags": [],
       "requiredAudioTags": [],
-      "preferredAudioTags": [],
+      "preferredAudioTags": [
+        "Atmos",
+        "TrueHD",
+        "DTS:X",
+        "DTS-HD MA",
+        "DTS-HD",
+        "DD+",
+        "DTS",
+        "DD",
+        "FLAC",
+        "OPUS",
+        "AAC"
+      ],
       "excludedAudioChannels": [],
       "includedAudioChannels": [],
       "requiredAudioChannels": [],
-      "preferredAudioChannels": [],
+      "preferredAudioChannels": [
+        "7.1",
+        "6.1",
+        "5.1",
+        "2.0"
+      ],
       "excludedStreamTypes": [],
       "includedStreamTypes": [],
       "requiredStreamTypes": [
@@ -107,7 +124,11 @@
       "excludedEncodes": [],
       "includedEncodes": [],
       "requiredEncodes": [],
-      "preferredEncodes": [],
+      "preferredEncodes": [
+        "HEVC",
+        "AVC",
+        "AV1"
+      ],
       "excludedRegexPatterns": [],
       "includedRegexPatterns": [],
       "requiredRegexPatterns": [],

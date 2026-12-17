@@ -1,0 +1,448 @@
+[
+  {
+    "metadata": {
+      "id": "preetknight.english-premium",
+      "name": "English (Premium) Setup",
+      "description": "Fast English-first 4K DV/HDR BluRay REMUX & WEB-DL setup with smart Indian-content Hindi support (blocking pure regional leaks), surround audio tie-breakers, tiered parallel scraper groups, auto-failover, next-episode precaching, and clean stream badges.",
+      "author": "preetknight",
+      "source": "external",
+      "version": "1.0.0",
+      "category": "AIO",
+      "tags": [
+        "English",
+        "4K",
+        "Debrid",
+        "REMUX",
+        "Hindi"
+      ],
+      "serviceRequired": true,
+      "setToSaveInstallMenu": true,
+      "sourceUrl": "https://raw.githubusercontent.com/preetknight/aiostreams-hindi-setup/main/english-premium-template.json"
+    },
+    "config": {
+      "excludedResolutions": [
+        "576p",
+        "480p",
+        "360p",
+        "240p",
+        "144p"
+      ],
+      "includedResolutions": [],
+      "requiredResolutions": [],
+      "preferredResolutions": [
+        "2160p",
+        "1440p",
+        "1080p",
+        "720p"
+      ],
+      "excludedQualities": [
+        "CAM",
+        "SCR",
+        "TS",
+        "TC",
+        "HC HD-Rip"
+      ],
+      "includedQualities": [],
+      "requiredQualities": [],
+      "preferredQualities": [
+        "BluRay REMUX",
+        "BluRay",
+        "WEB-DL",
+        "WEBRip",
+        "HDRip",
+        "HDTV",
+        "DVD REMUX",
+        "DVDRip"
+      ],
+      "excludedLanguages": [],
+      "includedLanguages": [],
+      "requiredLanguages": [
+        "English",
+        "Hindi",
+        "Punjabi"
+      ],
+      "preferredLanguages": [
+        "English",
+        "Hindi",
+        "Punjabi"
+      ],
+      "excludedVisualTags": [
+        "3D"
+      ],
+      "includedVisualTags": [],
+      "requiredVisualTags": [],
+      "preferredVisualTags": [
+        "HDR+DV",
+        "DV",
+        "DV Only",
+        "HDR10+",
+        "HDR10",
+        "HDR Only",
+        "HDR",
+        "HLG"
+      ],
+      "excludedAudioTags": [],
+      "includedAudioTags": [],
+      "requiredAudioTags": [],
+      "preferredAudioTags": [
+        "Atmos",
+        "TrueHD",
+        "DTS:X",
+        "DTS-HD MA",
+        "DTS-HD",
+        "DD+",
+        "DTS",
+        "DD",
+        "FLAC",
+        "OPUS",
+        "AAC"
+      ],
+      "preferredAudioChannels": [
+        "7.1",
+        "6.1",
+        "5.1",
+        "2.0"
+      ],
+      "excludedStreamTypes": [],
+      "includedStreamTypes": [],
+      "requiredStreamTypes": [],
+      "preferredStreamTypes": [],
+      "excludedEncodes": [],
+      "includedEncodes": [],
+      "requiredEncodes": [],
+      "preferredEncodes": [
+        "HEVC",
+        "AVC",
+        "AV1"
+      ],
+      "syncedRankedRegexUrls": [
+        "https://raw.githubusercontent.com/Vidhin05/Releases-Regex/main/English/regexes.json"
+      ],
+      "syncedRankedStreamExpressionUrls": [
+        "https://raw.githubusercontent.com/Vidhin05/Releases-Regex/main/English/expressions.json"
+      ],
+      "seederRangeTypes": [],
+      "ageRangeTypes": [
+        "usenet"
+      ],
+      "digitalReleaseFilter": {
+        "enabled": false,
+        "tolerance": 0,
+        "requestTypes": [],
+        "addons": []
+      },
+      "enableSeadex": true,
+      "excludeCachedFromAddons": [],
+      "excludeCachedFromServices": [],
+      "excludeCachedFromStreamTypes": [],
+      "excludeUncached": true,
+      "excludeUncachedFromAddons": [],
+      "excludeUncachedFromServices": [],
+      "excludeUncachedFromStreamTypes": [],
+      "excludedStreamExpressions": [
+        {
+          "expression": "merge(library(streams), indexer(streams, 'DebridAccount|torbox', 'DebridAccount|realdebrid', 'DebridAccount|alldebrid', 'DebridAccount|premiumize', 'DebridAccount|debridlink', 'DebridAccount|easydebrid', 'DebridAccount|offcloud', 'DebridAccount|pikpak', 'DebridAccount|debrider'))",
+          "enabled": true
+        },
+        {
+          "expression": "negate(keyword(language(streams, 'Telugu', 'Tamil', 'Kannada', 'Malayalam', 'Marathi', 'Gujarati', 'Bengali'), 'filename,folderName', 'English', 'Eng', 'Hindi', 'Hin', 'Multi', 'Dual', 'Dubbed', 'Dub', 'Punjabi', 'Pan'), language(streams, 'Telugu', 'Tamil', 'Kannada', 'Malayalam', 'Marathi', 'Gujarati', 'Bengali'))",
+          "enabled": true
+        },
+        {
+          "expression": "(originalLanguage in ['Hindi', 'Punjabi', 'Telugu', 'Tamil', 'Malayalam', 'Kannada', 'Marathi', 'Gujarati', 'Bengali']) ? (count(language(streams, 'Hindi', 'Punjabi')) > 0 ? negate(language(streams, 'Hindi', 'Punjabi'), streams) : []) : (count(language(streams, 'English')) > 0 ? negate(language(streams, 'English'), streams) : [])",
+          "enabled": true
+        },
+        {
+          "expression": "count(resolution(streams, '2160p')) > 0 ? resolution(streams, '1440p', '1080p', '720p', '576p', '480p', '360p', '240p', '144p', 'Unknown') : (count(resolution(streams, '1080p')) > 0 ? resolution(streams, '720p', '576p', '480p', '360p', '240p', '144p', 'Unknown') : (count(resolution(streams, '720p')) > 0 ? resolution(streams, '576p', '480p', '360p', '240p', '144p', 'Unknown') : []))",
+          "enabled": true
+        },
+        {
+          "expression": "count(negate(visualTag(resolution(streams, '1080p'), 'DV', 'HDR', 'HDR10+', 'HDR10', 'HLG'), resolution(streams, '1080p'))) > 0 ? visualTag(resolution(streams, '1080p'), 'DV', 'HDR', 'HDR10+', 'HDR10', 'HLG') : []",
+          "enabled": true
+        }
+      ],
+      "preferredStreamExpressions": [
+        {
+          "expression": "visualTag(streams, 'DV', 'HDR', 'HDR10+', 'HDR10', 'HLG')",
+          "enabled": true
+        },
+        {
+          "expression": "streams",
+          "enabled": true
+        }
+      ],
+      "regexOverrides": [],
+      "groups": {
+        "enabled": true,
+        "groupings": [
+          {
+            "addons": [
+              "224",
+              "29d",
+              "80c"
+            ],
+            "condition": "true"
+          },
+          {
+            "addons": [
+              "11b"
+            ],
+            "condition": "count(resolution(language(totalStreams, 'English'), '2160p')) < 2 and count(language(totalStreams, 'English', 'Hindi', 'Punjabi')) < 3"
+          }
+        ],
+        "behaviour": "parallel",
+        "onConditionFailure": "stop"
+      },
+      "sortCriteria": {
+        "global": [
+          {
+            "key": "cached",
+            "direction": "desc"
+          },
+          {
+            "key": "resolution",
+            "direction": "desc"
+          },
+          {
+            "key": "streamExpressionMatched",
+            "direction": "desc"
+          },
+          {
+            "key": "quality",
+            "direction": "desc"
+          },
+          {
+            "key": "size",
+            "direction": "desc"
+          },
+          {
+            "key": "visualTag",
+            "direction": "desc"
+          },
+          {
+            "key": "language",
+            "direction": "desc"
+          },
+          {
+            "key": "regexPatterns",
+            "direction": "desc"
+          },
+          {
+            "key": "audioTag",
+            "direction": "desc"
+          },
+          {
+            "key": "audioChannel",
+            "direction": "desc"
+          },
+          {
+            "key": "encode",
+            "direction": "desc"
+          }
+        ]
+      },
+      "posterService": "rpdb",
+      "formatter": {
+        "id": "custom",
+        "definitions": {
+          "custom": {
+            "name": "{service.cached::istrue[\"\u26a1 \"||\"\"]}{service.cached::isfalse[\"\u23f3 \"||\"\"]}{stream.resolution::exists[\"{stream.resolution::replace('2160p','4K')::replace('1440p','2K')::replace('1080p','1080p')::replace('720p','720p')}\"||\"Unknown\"]}{stream.visualTags::exists[\" {stream.visualTags::join(' ')}\"||\"\"]}",
+            "description": "\ud83d\udcbf {?{stream.quality}?}{stream.encode::exists[\" \u2022 {stream.encode}\"||\"\"]}{stream.audioChannels::exists[\" ({stream.audioChannels::first})\"||\"\"]}\n\ud83c\udfac {stream.title::title}{stream.seasonEpisode::exists[\" \u2022 {stream.seasonEpisode::join(' ')}\"||\"\"]}{metadata.queryType::~movie::and::stream.seasonEpisode::exists::isfalse[\"{stream.year::exists[\" ({stream.year})\"||\"\"]}\"||\"\"]}\n{metadata.queryType::~movie[\"{tools.removeLine}\"||\"{stream.seasonPack::istrue::or::stream.folderSize::>0[\"\ud83d\udce6 Series Pack: {stream.formattedFolderSeasons::exists[\"{stream.formattedFolderSeasons}\"||\"{stream.folderName::exists::and::metadata.latestSeason::>1[\"S01-{metadata.latestSeason::>9[\"{metadata.latestSeason}\"||\"0{metadata.latestSeason}\"]}\"||\"{stream.formattedSeasons::exists[\"{stream.formattedSeasons}\"||\"Yes\"]}\"]}\"]} \u2022 Pack Size: {stream.folderSize::sbytes}\"||\"{tools.removeLine}\"]}\"]}\n{metadata.queryType::~movie[\"\ud83d\udcbe Size: {stream.size::sbytes}\"||\"{stream.seasonPack::istrue::or::stream.folderSize::>0[\"\ud83d\udcbe Episode Size: {stream.size::sbytes}\"||\"\ud83d\udcbe Size: {stream.size::sbytes}\"]}\"]}\n{stream.languages::exists[\"\ud83c\udf10 {stream.languages::join(', ')}\"||\"\"]}\n\u2699\ufe0f {addon.name}{stream.indexer::exists[\" \u2022 {stream.indexer}\"||\"\"]}"
+          }
+        }
+      },
+      "proxy": {
+        "id": "builtin",
+        "proxiedAddons": [],
+        "proxiedServices": []
+      },
+      "resultLimits": {
+        "global": 15,
+        "resolution": 10
+      },
+      "hideErrors": true,
+      "hideErrorsForResources": [
+        "stream",
+        "meta",
+        "catalog"
+      ],
+      "statistics": {
+        "statsToShow": [
+          "addon",
+          "filter"
+        ],
+        "showFilterStatsOnNoStreams": false
+      },
+      "yearMatching": {
+        "enabled": true,
+        "requestTypes": [],
+        "addons": []
+      },
+      "titleMatching": {
+        "similarityThreshold": 0.6,
+        "enabled": true,
+        "requestTypes": [
+          "movie",
+          "series"
+        ],
+        "addons": []
+      },
+      "seasonEpisodeMatching": {
+        "enabled": true,
+        "requestTypes": [
+          "movie",
+          "series"
+        ],
+        "addons": []
+      },
+      "episodeTitleMatching": {
+        "requestTypes": [],
+        "addons": []
+      },
+      "languageInference": {
+        "enabled": true,
+        "sources": []
+      },
+      "deduplicator": {
+        "enabled": true,
+        "multiGroupBehaviour": "aggressive",
+        "keys": [
+          "filename",
+          "infoHash",
+          "smartDetect"
+        ],
+        "cached": "single_result",
+        "uncached": "per_service",
+        "p2p": "single_result"
+      },
+      "autoPlay": {
+        "attributes": [
+          "service",
+          "proxied",
+          "resolution",
+          "quality",
+          "encode",
+          "audioTags",
+          "visualTags",
+          "languages",
+          "releaseGroup"
+        ]
+      },
+      "precacheNextEpisode": true,
+      "precacheSelector": "count(cached(streams)) == 0 ? uncached(streams) : []",
+      "precacheSingleStream": true,
+      "presets": [
+        {
+          "type": "mediafusion",
+          "instanceId": "224",
+          "enabled": true,
+          "options": {
+            "name": "MediaFusion",
+            "timeout": 6000,
+            "resources": [
+              "stream"
+            ],
+            "mediaTypes": []
+          }
+        },
+        {
+          "type": "stremthruTorz",
+          "instanceId": "29d",
+          "enabled": true,
+          "options": {
+            "name": "StremThru Torz",
+            "timeout": 5500,
+            "resources": [
+              "stream"
+            ],
+            "mediaTypes": [],
+            "includeP2P": false,
+            "useMultipleInstances": false
+          }
+        },
+        {
+          "type": "comet",
+          "instanceId": "11b",
+          "enabled": true,
+          "options": {
+            "name": "Comet",
+            "timeout": 5500,
+            "resources": [
+              "stream"
+            ],
+            "includeP2P": false,
+            "removeTrash": true,
+            "scrapeDebridAccountTorrents": false,
+            "useMultipleInstances": false,
+            "mediaTypes": []
+          }
+        },
+        {
+          "type": "torrentio",
+          "instanceId": "80c",
+          "enabled": true,
+          "options": {
+            "name": "Torrentio",
+            "timeout": 5000,
+            "resources": [
+              "stream"
+            ],
+            "providers": [],
+            "useMultipleInstances": false
+          }
+        },
+        {
+          "type": "animetosho",
+          "instanceId": "137",
+          "enabled": false,
+          "options": {
+            "name": "AnimeTosho",
+            "timeout": 7000,
+            "mediaTypes": [
+              "anime"
+            ],
+            "useMultipleInstances": false
+          }
+        },
+        {
+          "type": "knaben",
+          "instanceId": "534",
+          "enabled": false,
+          "options": {
+            "name": "Knaben",
+            "timeout": 7000,
+            "mediaTypes": [],
+            "useMultipleInstances": false
+          }
+        }
+      ],
+      "catalogModifications": [],
+      "cacheAndPlay": {
+        "enabled": true,
+        "streamTypes": [
+          "usenet"
+        ]
+      },
+      "checkOwned": false,
+      "failover": {
+        "enabled": true,
+        "contentTypes": [
+          "debrid"
+        ],
+        "allowCrossType": false,
+        "maxAttempts": 4,
+        "parallel": 2,
+        "position": "beforeLimiting",
+        "precacheFailover": false,
+        "includeExternalFailover": true,
+        "sameReleaseLimit": 2
+      },
+      "serviceWrap": {
+        "enabled": true,
+        "reconfigureService": true
+      },
+      "addonName": "English (Premium)",
+      "addonDescription": "Fast English-first 4K DV/HDR AIOStreams setup with Indian-aware Hindi support, Atmos/5.1 tie-breakers, tiered parallel groups, auto-failover, and clean stream badges."
+    }
+  }
+]

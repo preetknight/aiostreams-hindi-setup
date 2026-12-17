@@ -6,7 +6,7 @@
       "description": "Strict Hindi, Punjabi & Urdu-origin 4K DV/HDR setup with TMDB language inference and native StremThru Torz 4K cached packs (returns 0 streams on English-only titles so Nuvio/Stremio falls through cleanly to English Premium), featuring surround audio tie-breakers, tiered parallel scraper groups, auto-failover, next-episode precaching, and ultra-minimal stream cards.",
       "author": "preetknight",
       "source": "external",
-      "version": "2.1.0",
+      "version": "2.1.1",
       "category": "AIO",
       "tags": [
         "Hindi",
@@ -327,7 +327,7 @@
         "definitions": {
           "custom": {
             "name": "{addon.name::~Library[\"⚡ \"||\"{service.cached::istrue[\"⚡ \"||\"\"]}{service.cached::isfalse[\"⏳ \"||\"\"]}\"]}{stream.resolution::exists[\"{stream.resolution::replace('2160p','4K')::replace('1440p','2K')::replace('1080p','1080p')::replace('720p','720p')}\"||\"Unknown\"]}{stream.visualTags::exists[\" {stream.visualTags::join(' ')}\"||\"\"]}",
-            "description": "🎬 {stream.title::title}{stream.seasonEpisode::exists[\" • {stream.seasonEpisode::join(' ')}\"||\"\"]}{metadata.queryType::~movie::and::stream.seasonEpisode::exists::isfalse[\"{stream.year::exists[\" ({stream.year})\"||\"\"]}\"||\"\"]}\n{metadata.queryType::~movie[\"{tools.removeLine}\"||\"{stream.seasonPack::istrue::or::stream.folderSize::>0[\"📦 Series Pack: {stream.formattedFolderSeasons::exists[\"{stream.formattedFolderSeasons}\"||\"{stream.folderName::exists::and::metadata.latestSeason::>1[\"S01-{metadata.latestSeason::>9[\"{metadata.latestSeason}\"||\"0{metadata.latestSeason}\"]}\"||\"{stream.formattedSeasons::exists[\"{stream.formattedSeasons}\"||\"Yes\"]}\"]}\"]} • Pack Size: {stream.folderSize::sbytes}\"||\"{tools.removeLine}\"]}\"]}\n{metadata.queryType::~movie[\"💾 Size: {stream.size::sbytes}\"||\"{stream.seasonPack::istrue::or::stream.folderSize::>0[\"💾 Episode Size: {stream.size::sbytes}\"||\"💾 Size: {stream.size::sbytes}\"]}\"]}\n{stream.languages::exists[\"🌐 {stream.languages::join(', ')}\"||\"{tools.removeLine}\"]}"
+            "description": "🎬 {stream.title::title}{stream.seasonEpisode::exists[\" • {stream.seasonEpisode::join(' ')}\"||\"\"]}{metadata.queryType::~movie::and::stream.seasonEpisode::exists::isfalse[\"{stream.year::exists[\" ({stream.year})\"||\"\"]}\"||\"\"]}\n{metadata.queryType::~movie[\"{tools.removeLine}\"||\"{stream.seasonPack::istrue::or::stream.folderSize::>0[\"📦 Series Pack: {stream.formattedFolderSeasons::exists[\"{stream.formattedFolderSeasons}\"||\"{stream.folderName::exists::and::metadata.latestSeason::>1[\"S01-{metadata.latestSeason::>9[\"{metadata.latestSeason}\"||\"0{metadata.latestSeason}\"]}\"||\"{stream.formattedSeasons::exists[\"{stream.formattedSeasons}\"||\"Yes\"]}\"]}\"]} • Pack Size: {stream.folderSize::sbytes}\"||\"{tools.removeLine}\"]}\"]}\n{metadata.queryType::~movie[\"💾 Size: {stream.size::sbytes}\"||\"{stream.seasonPack::istrue::or::stream.folderSize::>0[\"💾 Episode Size: {stream.size::sbytes}\"||\"💾 Size: {stream.size::sbytes}\"]}\"]}\n{metadata.originalLanguage::~Urdu[\"🌐 Urdu{stream.languages::exists[\", {stream.languages::join(', ')}\"||\"\"]}\"||\"{stream.languages::exists[\"🌐 {stream.languages::join(', ')}\"||\"{tools.removeLine}\"]}\"]}"
           }
         }
       },

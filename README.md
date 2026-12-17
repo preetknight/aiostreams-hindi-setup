@@ -1,4 +1,4 @@
-# AIOStreams Premium Templates — Hindi & English (`v2.0.0`)
+# AIOStreams Premium Templates — Hindi & English (`v2.0.1`)
 
 Ready-to-import, speed-optimized AIOStreams configuration templates for **Stremio** and **Nuvio**, engineered for **strict single-language 3-tier auto-play**, **4K DV/HDR sorting**, **tiered parallel scraper groups**, **auto-failover**, **next-episode precaching**, **surround audio tie-breakers**, and **clean stream badges**.
 
@@ -8,13 +8,13 @@ Ready-to-import, speed-optimized AIOStreams configuration templates for **Stremi
 
 Copy and paste either URL inside AIOStreams **Templates -> Import from URL**:
 
-### 1. Hindi (Premium) Setup (`v2.0.0`)
+### 1. Hindi (Premium) Setup (`v2.0.1`)
 Strictly **Hindi & Punjabi only** — returns `0 streams` when neither Hindi nor Punjabi audio is available so multi-addon auto-play falls through cleanly to your next addon:
 ```text
 https://raw.githubusercontent.com/preetknight/aiostreams-hindi-setup/main/hindi-premium-template.json
 ```
 
-### 2. English (Premium) Setup (`v2.0.0`)
+### 2. English (Premium) Setup (`v2.0.1`)
 Strictly **English only** — returns original **4K BluRay REMUX / DV / WEB-DL** English streams and blocks fake-English ESub rips or pure regional leaks on Indian titles (`0 streams` when genuine English audio is unavailable):
 ```text
 https://raw.githubusercontent.com/preetknight/aiostreams-hindi-setup/main/english-premium-template.json
@@ -49,7 +49,7 @@ Because Nuvio waits for allowed addons (up to `7s`) and selects strictly in inst
 
 ## Key Features Included in Both Templates
 
-- **Strict Single-Language Isolation (`v2.0.0`):**
+- **Strict Single-Language Isolation (`v2.0.1`):**
   - **Hindi (Premium):** `requiredLanguages: ["Hindi", "Punjabi"]` with regional fake-Hindi guard — zero English clutter when Hindi isn't available.
   - **English (Premium):** `requiredLanguages: ["English"]` with Indian-release ESub guard — zero regional/Bollywood leakage when genuine English audio isn't present.
 - **4K & Quality Hierarchy:**

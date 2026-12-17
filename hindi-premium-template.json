@@ -6,7 +6,7 @@
       "description": "Fast Hindi & Punjabi priority setup with tiered parallel scraper groups, auto-failover, next-episode precaching, English fallback, 4K DV/HDR cascading, Service Wrap, and clean stream badges.",
       "author": "preetknight",
       "source": "external",
-      "version": "1.4.0",
+      "version": "1.4.1",
       "category": "AIO",
       "tags": [
         "Hindi",
@@ -23,7 +23,7 @@
       "showChanges": false,
       "addonName": "Hindi (Premium)",
       "addonLogo": "https://raw.githubusercontent.com/Tam-Taro/SEL-Filtering-and-Sorting/refs/heads/main/logo/aios.png",
-      "addonDescription": "Fast Hindi & Punjabi prioritized AIOStreams setup with tiered parallel groups, auto-failover, next-episode precaching, 4K DV/HDR sorting, English fallback, and clean stream badges.",
+      "addonDescription": "Custom AIOStreams powered by Tamtaro SEL Setup v3.2.8. Features advanced filtering with Stream Expression Language and smart sorting with Vidhin's Regex Patterns. Your personal all-in-one setup for the perfect streaming experience.",
       "excludedResolutions": [],
       "includedResolutions": [],
       "requiredResolutions": [
@@ -240,11 +240,11 @@
             "addons": [
               "c9f"
             ],
-            "condition": "count(cached(resolution(language(totalStreams, 'Hindi', 'Punjabi'), '2160p'))) == 0 and count(cached(language(totalStreams, 'Hindi', 'Punjabi'))) < 2"
+            "condition": "count(resolution(language(totalStreams, 'Hindi', 'Punjabi'), '2160p')) == 0 and count(language(totalStreams, 'Hindi', 'Punjabi')) < 2"
           }
         ],
         "behaviour": "parallel",
-        "onConditionFailure": "includeFinished"
+        "onConditionFailure": "stop"
       },
       "sortCriteria": {
         "global": [
@@ -309,7 +309,7 @@
         "definitions": {
           "custom": {
             "name": "{addon.name::~Library[\"\u26a1 \"||\"{service.cached::istrue[\"\u26a1 \"||\"\"]}{service.cached::isfalse[\"\u23f3 \"||\"\"]}\"]}{stream.resolution::exists[\"{stream.resolution::replace('2160p','4K')::replace('1440p','2K')::replace('1080p','1080p')::replace('720p','720p')}\"||\"Unknown\"]}{stream.visualTags::exists[\" {stream.visualTags::join(' ')}\"||\"\"]}",
-            "description": "\ud83d\udcbf {?{stream.quality}?}{stream.encode::exists[\" \u2022 {stream.encode}\"||\"\"]}{stream.audioChannels::exists[\" ({stream.audioChannels::first})\"||\"\"]}\n\ud83c\udfac {stream.title::title}{stream.seasonEpisode::exists[\" \u2022 {stream.seasonEpisode::join(' ')}\"||\"\"]}{metadata.queryType::~movie::and::stream.seasonEpisode::exists::isfalse[\"{stream.year::exists[\" ({stream.year})\"||\"\"]}\"||\"\"]}\n{stream.seasonPack::istrue::or::stream.folderSize::>0[\"\ud83d\udce6 Series Pack: {stream.formattedFolderSeasons::exists[\"{stream.formattedFolderSeasons}\"||\"{stream.folderName::exists::and::metadata.latestSeason::>1[\"S01-{metadata.latestSeason::>9[\"{metadata.latestSeason}\"||\"0{metadata.latestSeason}\"]}\"||\"{stream.formattedSeasons::exists[\"{stream.formattedSeasons}\"||\"Yes\"]}\"]}\"]} \u2022 Pack Size: {stream.folderSize::sbytes}\"||\"{tools.removeLine}\"]}\n{stream.seasonPack::istrue::or::stream.folderSize::>0[\"\ud83d\udcbe Episode Size: {stream.size::sbytes}\"||\"\ud83d\udcbe Size: {stream.size::sbytes}\"]}\n{stream.languages::exists[\"\ud83c\udf10 {stream.languages::join(', ')}\"||\"\"]}\n\u2699\ufe0f {addon.name}{stream.indexer::exists[\" \u2022 {stream.indexer}\"||\"\"]}"
+            "description": "\ud83d\udcbf {?{stream.quality}?}{stream.encode::exists[\" \u2022 {stream.encode}\"||\"\"]}{stream.audioChannels::exists[\" ({stream.audioChannels::first})\"||\"\"]}\n\ud83c\udfac {stream.title::title}{stream.seasonEpisode::exists[\" \u2022 {stream.seasonEpisode::join(' ')}\"||\"\"]}{metadata.queryType::~movie::and::stream.seasonEpisode::exists::isfalse[\"{stream.year::exists[\" ({stream.year})\"||\"\"]}\"||\"\"]}\n{metadata.queryType::~movie[\"{tools.removeLine}\"||\"{stream.seasonPack::istrue::or::stream.folderSize::>0[\"\ud83d\udce6 Series Pack: {stream.formattedFolderSeasons::exists[\"{stream.formattedFolderSeasons}\"||\"{stream.folderName::exists::and::metadata.latestSeason::>1[\"S01-{metadata.latestSeason::>9[\"{metadata.latestSeason}\"||\"0{metadata.latestSeason}\"]}\"||\"{stream.formattedSeasons::exists[\"{stream.formattedSeasons}\"||\"Yes\"]}\"]}\"]} \u2022 Pack Size: {stream.folderSize::sbytes}\"||\"{tools.removeLine}\"]}\"]}\n{metadata.queryType::~movie[\"\ud83d\udcbe Size: {stream.size::sbytes}\"||\"{stream.seasonPack::istrue::or::stream.folderSize::>0[\"\ud83d\udcbe Episode Size: {stream.size::sbytes}\"||\"\ud83d\udcbe Size: {stream.size::sbytes}\"]}\"]}\n{stream.languages::exists[\"\ud83c\udf10 {stream.languages::join(', ')}\"||\"\"]}\n\u2699\ufe0f {addon.name}{stream.indexer::exists[\" \u2022 {stream.indexer}\"||\"\"]}"
           }
         }
       },

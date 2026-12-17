@@ -3,10 +3,10 @@
     "metadata": {
       "id": "preetknight.hindi-premium",
       "name": "Hindi (Premium) Setup",
-      "description": "Hindi & Punjabi priority setup with automatic English fallback when Hindi is unavailable, 4K DV/HDR cascading, fake-Hindi regional filtering, full Service Wrap for reliable Debrid playback, and custom badge formatting.",
+      "description": "Fast Hindi & Punjabi priority setup with automatic English fallback when Hindi is unavailable, 4K DV/HDR cascading, fake-Hindi regional filtering, full Service Wrap, result limits, smartDetect dedup, and custom badge formatting.",
       "author": "preetknight",
       "source": "external",
-      "version": "1.2.1",
+      "version": "1.3.0",
       "category": "AIO",
       "tags": [
         "Hindi",
@@ -23,7 +23,7 @@
       "showChanges": false,
       "addonName": "Hindi (Premium)",
       "addonLogo": "https://raw.githubusercontent.com/Tam-Taro/SEL-Filtering-and-Sorting/refs/heads/main/logo/aios.png",
-      "addonDescription": "Curated Hindi & Punjabi prioritized AIOStreams setup with 4K DV/HDR sorting, English fallback, Service Wrap, and clean stream badges.",
+      "addonDescription": "Fast, lightweight Hindi & Punjabi prioritized AIOStreams setup with 4K DV/HDR sorting, English fallback, Service Wrap, smartDetect dedup, and clean stream badges.",
       "excludedResolutions": [],
       "includedResolutions": [],
       "requiredResolutions": [
@@ -108,32 +108,20 @@
       "includedEncodes": [],
       "requiredEncodes": [],
       "preferredEncodes": [],
-      "excludedRegexPatterns": [
-        "<SYNCED: https://git.tamtaro.de/Excluded-Regex.json>"
-      ],
+      "excludedRegexPatterns": [],
       "includedRegexPatterns": [],
       "requiredRegexPatterns": [],
       "preferredRegexPatterns": [],
       "syncedPreferredRegexUrls": [],
-      "syncedExcludedRegexUrls": [
-        "https://git.tamtaro.de/Excluded-Regex.json"
-      ],
+      "syncedExcludedRegexUrls": [],
       "syncedRankedRegexUrls": [
-        "https://raw.githubusercontent.com/Vidhin05/Releases-Regex/main/English/regexes.json",
-        "https://git.tamtaro.de/for-nour-Regex.json"
+        "https://raw.githubusercontent.com/Vidhin05/Releases-Regex/main/English/regexes.json"
       ],
-      "syncedPreferredStreamExpressionUrls": [
-        "https://git.tamtaro.de/PSE.json"
-      ],
-      "syncedExcludedStreamExpressionUrls": [
-        "https://git.tamtaro.de/ESE.json"
-      ],
-      "syncedIncludedStreamExpressionUrls": [
-        "https://git.tamtaro.de/ISE.json"
-      ],
+      "syncedPreferredStreamExpressionUrls": [],
+      "syncedExcludedStreamExpressionUrls": [],
+      "syncedIncludedStreamExpressionUrls": [],
       "syncedRankedStreamExpressionUrls": [
-        "https://raw.githubusercontent.com/Vidhin05/Releases-Regex/main/English/expressions.json",
-        "https://git.tamtaro.de/for-nour-RSE.json"
+        "https://raw.githubusercontent.com/Vidhin05/Releases-Regex/main/English/expressions.json"
       ],
       "requiredKeywords": [],
       "includedKeywords": [],
@@ -197,12 +185,7 @@
           "enabled": true
         }
       ],
-      "includedStreamExpressions": [
-        {
-          "expression": "<SYNCED: https://git.tamtaro.de/ISE.json>",
-          "enabled": true
-        }
-      ],
+      "includedStreamExpressions": [],
       "rankedStreamExpressions": [
         {
           "expression": "/*#\ud835\ude85\ud835\ude92\ud835\ude8d\ud835\ude91\ud835\ude92\ud835\ude97'\ud835\ude9c \ud835\ude81\ud835\ude8e\ud835\ude90\ud835\ude8e\ud835\udea1\ud835\ude8e\ud835\ude9c \u2014 \ud835\ude74\ud835\ude97\ud835\ude90\ud835\ude95\ud835\ude92\ud835\ude9c\ud835\ude91 \ud835\ude81\ud835\ude8a\ud835\ude97\ud835\ude94\ud835\ude8e\ud835\ude8d \ud835\ude82\ud835\ude9d\ud835\ude9b\ud835\ude8e\ud835\ude8a\ud835\ude96 \ud835\ude74\ud835\udea1\ud835\ude99\ud835\ude9b\ud835\ude8e\ud835\ude9c\ud835\ude9c\ud835\ude92\ud835\ude98\ud835\ude97\ud835\ude9c (\ud835\ude9c\ud835\udea2\ud835\ude97\ud835\ude8c\ud835\ude8e\ud835\ude8d). \ud835\ude84\ud835\ude9c\ud835\ude8e\ud835\ude8d \ud835\ude9d\ud835\ude98 \ud835\ude9c\ud835\ude8c\ud835\ude98\ud835\ude9b\ud835\ude8e \ud835\ude8a\ud835\ude97\ud835\ude8d \ud835\ude9d\ud835\ude8a\ud835\ude90 \ud835\ude9c\ud835\ude9d\ud835\ude9b\ud835\ude8e\ud835\ude8a\ud835\ude96\ud835\ude9c, \ud835\ude9f\ud835\ude92\ud835\ude9c\ud835\ude92\ud835\ude8b\ud835\ude95\ud835\ude8e \ud835\ude92\ud835\ude97 \ud835\ude8f\ud835\ude98\ud835\ude9b\ud835\ude96\ud835\ude8a\ud835\ude9d\ud835\ude9d\ud835\ude8e\ud835\ude9b.*/ []",
@@ -223,11 +206,6 @@
           "expression": "/*#\ud835\ude75\ud835\ude98\ud835\ude9b \ud835\ude7d\ud835\ude98\ud835\ude9e\ud835\ude9b: \ud835\ude70\ud835\ude97\ud835\ude92\ud835\ude96\ud835\ude8e \ud835\ude82\ud835\ude9e\ud835\ude8b \ud835\ude7b\ud835\ude8e\ud835\ude9f\ud835\ude8e\ud835\ude95\ud835\ude9c \ud835\ude9f1.0.0 [\ud835\ude90\ud835\ude92\ud835\ude9d.\ud835\ude9d\ud835\ude8a\ud835\ude96\ud835\ude9d\ud835\ude8a\ud835\ude9b\ud835\ude98.\ud835\ude8d\ud835\ude8e]*/ []",
           "score": 0,
           "enabled": true
-        },
-        {
-          "expression": "<SYNCED: https://git.tamtaro.de/for-nour-RSE.json>",
-          "score": 0,
-          "enabled": true
         }
       ],
       "rankedRegexPatterns": [
@@ -235,95 +213,10 @@
           "pattern": "<SYNCED: https://raw.githubusercontent.com/Vidhin05/Releases-Regex/main/English/regexes.json>",
           "name": "",
           "score": 0
-        },
-        {
-          "pattern": "<SYNCED: https://git.tamtaro.de/for-nour-Regex.json>",
-          "name": "",
-          "score": 0
         }
       ],
       "regexOverrides": [],
-      "selOverrides": [
-        {
-          "expression": "[]",
-          "exprNames": [
-            "Final R SELection"
-          ],
-          "disabled": true
-        },
-        {
-          "expression": "[]",
-          "exprNames": [
-            "Final Q SELection"
-          ],
-          "disabled": true
-        },
-        {
-          "expression": "[]",
-          "exprNames": [
-            "Final SELect: Resolution"
-          ],
-          "disabled": true
-        },
-        {
-          "expression": "[]",
-          "exprNames": [
-            "Final SELect: Quality"
-          ],
-          "disabled": true
-        },
-        {
-          "expression": "[]",
-          "exprNames": [
-            "SELect *3 Q/R Uncached"
-          ],
-          "disabled": true
-        },
-        {
-          "expression": "[]",
-          "exprNames": [
-            "SELect *3 Q/R Cached Usenet"
-          ],
-          "disabled": true
-        },
-        {
-          "expression": "[]",
-          "exprNames": [
-            "SELect *3 Q/R Cached Non-Usenet"
-          ],
-          "disabled": true
-        },
-        {
-          "expression": "/*Protect Library & Others*/ merge(passthrough(merge(negate(merge(type(uncached(streams),'debrid'), quality(streams, 'CAM','TS','TC','SCR')), library(streams)), seadex(streams)), 'excluded', 'required', 'limit'), pin(passthrough(message(streams,'includes','\ud83c\udfaf Smart Play'))))",
-          "exprNames": [
-            "Protect Library & Others"
-          ],
-          "disabled": true
-        },
-        {
-          "expression": "/*#Sonarr*/ /*Bad Dual*/ queryType=='series' ? regexMatched(streams, 'Sonarr Bad Dual Groups') : []",
-          "exprNames": [
-            "Sonarr",
-            "Bad Dual"
-          ],
-          "disabled": true
-        },
-        {
-          "expression": "/*#Radarr*/ /*Bad Dual*/ queryType=='movie' ? regexMatched(streams, 'Radarr Bad Dual Groups') : []",
-          "exprNames": [
-            "Radarr",
-            "Bad Dual"
-          ],
-          "disabled": true
-        },
-        {
-          "expression": "[]",
-          "exprNames": [
-            "Health Checks"
-          ],
-          "disabled": true
-        }
-      ],
+      "selOverrides": [],
       "dynamicAddonFetching": {
         "enabled": false,
         "condition": ""
@@ -404,6 +297,8 @@
         "proxiedServices": []
       },
       "resultLimits": {
+        "global": 15,
+        "resolution": 10,
         "mode": "conjunctive"
       },
       "size": {
@@ -487,7 +382,8 @@
         "multiGroupBehaviour": "aggressive",
         "keys": [
           "filename",
-          "infoHash"
+          "infoHash",
+          "smartDetect"
         ],
         "cached": "single_result",
         "uncached": "per_service",
@@ -519,7 +415,7 @@
           "enabled": true,
           "options": {
             "name": "MediaFusion",
-            "timeout": 8000,
+            "timeout": 6000,
             "resources": [
               "stream"
             ],
@@ -532,7 +428,7 @@
           "enabled": true,
           "options": {
             "name": "StremThru Torz",
-            "timeout": 7000,
+            "timeout": 5500,
             "resources": [
               "stream"
             ],
@@ -561,19 +457,20 @@
           "enabled": true,
           "options": {
             "name": "Comet",
-            "timeout": 7000,
+            "timeout": 5500,
             "resources": [
               "stream"
             ],
             "includeP2P": false,
             "removeTrash": true,
-            "mediaTypes": []
+            "mediaTypes": [],
+            "scrapeDebridAccountTorrents": false
           }
         },
         {
           "type": "knaben",
           "instanceId": "534",
-          "enabled": true,
+          "enabled": false,
           "options": {
             "name": "Knaben",
             "timeout": 7000,

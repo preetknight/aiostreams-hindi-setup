@@ -3,10 +3,10 @@
     "metadata": {
       "id": "preetknight.hindi-premium",
       "name": "Hindi (Premium) Setup",
-      "description": "Strict Hindi & Punjabi 4K DV/HDR setup designed for pure multi-addon auto-play (returns 0 streams when Hindi/Punjabi is unavailable so Nuvio/Stremio falls through cleanly to English Premium), featuring surround audio tie-breakers, tiered parallel scraper groups, auto-failover, next-episode precaching, Service Wrap, and clean stream badges.",
+      "description": "Strict Hindi, Punjabi & Urdu-origin 4K DV/HDR setup with TMDB language inference and native StremThru Torz 4K cached packs (returns 0 streams on English-only titles so Nuvio/Stremio falls through cleanly to English Premium), featuring surround audio tie-breakers, tiered parallel scraper groups, auto-failover, next-episode precaching, and ultra-minimal stream cards.",
       "author": "preetknight",
       "source": "external",
-      "version": "2.0.2",
+      "version": "2.1.0",
       "category": "AIO",
       "tags": [
         "Hindi",
@@ -23,7 +23,7 @@
       "showChanges": false,
       "addonName": "AIOStreams",
       "addonLogo": "https://raw.githubusercontent.com/Tam-Taro/SEL-Filtering-and-Sorting/refs/heads/main/logo/aios.png",
-      "addonDescription": "Strict Hindi & Punjabi 4K DV/HDR AIOStreams setup (returns 0 streams when Hindi/Punjabi is unavailable for clean multi-addon auto-play fallback), with Atmos/5.1 tie-breakers, tiered parallel groups, auto-failover, and clean stream badges.",
+      "addonDescription": "Strict Hindi, Punjabi & Urdu-origin 4K DV/HDR AIOStreams setup (returns 0 streams on English-only titles for clean multi-addon auto-play), with native StremThru Torz 4K cache, language inference, Atmos/5.1 tie-breakers, auto-failover, and ultra-minimal badges.",
       "excludedResolutions": [],
       "includedResolutions": [],
       "requiredResolutions": [
@@ -60,10 +60,7 @@
       ],
       "excludedLanguages": [],
       "includedLanguages": [],
-      "requiredLanguages": [
-        "Hindi",
-        "Punjabi"
-      ],
+      "requiredLanguages": [],
       "preferredLanguages": [
         "Hindi",
         "Punjabi"
@@ -194,7 +191,12 @@
           "enabled": true
         }
       ],
-      "requiredStreamExpressions": [],
+      "requiredStreamExpressions": [
+        {
+          "expression": "(originalLanguage == 'Urdu') ? negate(merge(keyword(streams, 'filename,folderName', 'Rus', 'Russian', 'ColdFilm', 'LostFilm', 'PLSUB', 'FRENCH', 'TRUEFRENCH', 'GERMAN', 'SPANISH', 'ITALIAN', 'PORTUGUESE', 'ARABIC', 'TURKISH'), negate(keyword(language(streams, 'English'), 'filename,folderName', 'Urdu', 'Dual', 'Multi', 'Hindi', 'Hin'), language(streams, 'English'))), streams) : language(streams, 'Hindi', 'Punjabi')",
+          "enabled": true
+        }
+      ],
       "preferredStreamExpressions": [
         {
           "expression": "visualTag(streams, 'DV', 'HDR', 'HDR10+', 'HDR10', 'HLG')",
@@ -407,7 +409,7 @@
         "addons": []
       },
       "languageInference": {
-        "enabled": false,
+        "enabled": true,
         "sources": []
       },
       "deduplicator": {
@@ -555,6 +557,11 @@
       },
       "serviceWrap": {
         "enabled": true,
+        "presets": [
+          "224",
+          "80c",
+          "c9f"
+        ],
         "reconfigureService": true
       }
     }
